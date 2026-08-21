@@ -142,6 +142,10 @@ export default function MyStoryPage() {
                   <p className="text-sm text-slate-300">
                     Leading delivery for recruitment, logistics, and enterprise modernization platforms.
                   </p>
+                  <p className="text-xs text-slate-500 leading-relaxed">
+                    Also teaching Digital Electronics to M.Tech students at IIPS DAVV this session — a quiet way of
+                    giving back by bringing industry into academia.
+                  </p>
                   <div className="flex flex-wrap gap-2">
                     {["Founder", "Architect", "Team Lead", "Product Strategy"].map((tag) => (
                       <Badge key={tag} className={badgeBase}>
