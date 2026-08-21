@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { Fraunces, Space_Grotesk } from 'next/font/google'
 import './globals.css'
 import Navigation from '@/components/navigation'
+import TeachHostRedirect from '@/components/teach-host-redirect'
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ['latin'],
@@ -56,6 +57,7 @@ export default function RootLayout({
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
       </head>
       <body className="font-sans">
+        <TeachHostRedirect />
         <Navigation />
         <main className="pt-16 md:pt-16">
           {children}

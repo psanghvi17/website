@@ -8,6 +8,7 @@ import { Home, User, BookOpen, X, Menu } from "lucide-react"
 export default function Navigation() {
   const pathname = usePathname()
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+  const isTeachPage = pathname === "/teach" || pathname === "/teach/"
 
   const navItems = [
     {
@@ -26,6 +27,22 @@ export default function Navigation() {
       icon: BookOpen,
     },
   ]
+
+  // Keep the teaching feedback page focused — no portfolio chrome
+  if (isTeachPage) {
+    return (
+      <nav className="fixed top-0 left-0 right-0 z-50 bg-[#0b0b0c]/95 backdrop-blur-md border-b border-white/10">
+        <div className="max-w-2xl mx-auto px-4 sm:px-6 h-16 flex items-center">
+          <div className="flex items-center space-x-2 text-sm text-slate-400">
+            <div className="w-7 h-7 rounded-lg border border-white/10 bg-white/5 flex items-center justify-center">
+              <span className="text-emerald-200 font-bold text-xs">P</span>
+            </div>
+            <span className="tracking-wide">Teaching feedback</span>
+          </div>
+        </div>
+      </nav>
+    )
+  }
 
   const toggleMobileMenu = () => {
     setIsMobileMenuOpen(!isMobileMenuOpen)
