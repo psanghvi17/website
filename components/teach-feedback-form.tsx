@@ -41,7 +41,8 @@ export default function TeachFeedbackForm() {
     }
 
     const form = event.currentTarget
-    const honeypot = (form.elements.namedItem("botcheck") as HTMLInputElement | null)?.value
+    const honeypot = (form.elements.namedItem("botcheck") as HTMLInputElement | null)?.value?.trim()
+    // Only treat as spam if a bot filled the hidden field
     if (honeypot) {
       setStatus("success")
       setMessage("")
@@ -141,7 +142,7 @@ export default function TeachFeedbackForm() {
 
       {/* Honeypot — bots fill this; humans never see it */}
       <input
-        type="checkbox"
+        type="text"
         name="botcheck"
         tabIndex={-1}
         autoComplete="off"
