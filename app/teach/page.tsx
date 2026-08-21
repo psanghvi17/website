@@ -42,8 +42,8 @@ export default function TeachFeedbackPage() {
             <div className="flex items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-slate-400">
               <Shield className="mt-0.5 h-4 w-4 shrink-0 text-emerald-200" />
               <p>
-                Messages go straight to my inbox. Please keep it constructive and about the class — captcha is there to
-                keep spam out, not to identify you.
+                Messages go straight to my inbox. Please keep it constructive and about the class — no name or email is
+                collected.
               </p>
             </div>
           </section>
