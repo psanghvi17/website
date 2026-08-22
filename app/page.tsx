@@ -228,9 +228,15 @@ export default function ResumePage() {
                   I lead product architecture from zero-to-one and scale existing platforms with a focus on performance,
                   reliability, and delightful UX. Known for blending engineering rigor with founder-level ownership.
                 </p>
-                <p className="text-xs text-foreground0 leading-relaxed">
+                <p className="text-xs text-muted-foreground0 leading-relaxed">
                   Alongside Cozytech, I teach Digital Electronics to M.Tech students at IIPS DAVV (Aug–Dec 2026) —
-                  bringing industry practice into the classroom so students leave industry-ready.
+                  bringing industry practice into the classroom so students leave industry-ready.{" "}
+                  <a
+                    href="/teach/"
+                    className="text-emerald-700/80 underline-offset-2 hover:underline dark:text-emerald-200/70"
+                  >
+                    Student feedback
+                  </a>
                 </p>
                 <div className="rounded-2xl border border-border bg-muted/80 p-4">
                   <div className="text-xs uppercase tracking-[0.2em] text-foreground0">Focus Areas</div>

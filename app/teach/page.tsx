@@ -1,7 +1,10 @@
 import type { Metadata } from "next"
 import { Card, CardContent } from "@/components/ui/card"
-import { Shield, Sparkles } from "lucide-react"
+import { ArrowUpRight, FolderOpen, Shield, Sparkles } from "lucide-react"
 import TeachFeedbackForm from "@/components/teach-feedback-form"
+
+const COURSE_MATERIALS_URL =
+  "https://drive.google.com/drive/folders/1kK0EpMYsvIt4DCqGm0Fcfd9jBqXmsPfo?usp=sharing"
 
 export const metadata: Metadata = {
   title: "Anonymous teaching feedback | Pranay Sanghvi",
@@ -46,6 +49,23 @@ export default function TeachFeedbackPage() {
                 collected.
               </p>
             </div>
+            <a
+              href={COURSE_MATERIALS_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center justify-between gap-4 rounded-2xl border border-border bg-foreground/[0.03] px-4 py-3 transition hover:border-emerald-500/30 hover:bg-emerald-500/5"
+            >
+              <div className="flex items-start gap-3 min-w-0">
+                <FolderOpen className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700 dark:text-emerald-200" />
+                <div className="min-w-0">
+                  <div className="text-sm font-medium text-foreground">Course materials</div>
+                  <p className="text-xs text-muted-foreground mt-0.5">
+                    Slides and PDFs used in class — updated as we go.
+                  </p>
+                </div>
+              </div>
+              <ArrowUpRight className="h-4 w-4 shrink-0 text-muted-foreground" />
+            </a>
           </section>
 
           <Card className={`${cardBase} animate-fade-in`} style={{ animationDelay: "120ms" }}>

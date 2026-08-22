@@ -142,7 +142,7 @@ export default function MyStoryPage() {
                   <p className="text-sm text-muted-foreground">
                     Leading delivery for recruitment, logistics, and enterprise modernization platforms.
                   </p>
-                  <p className="text-xs text-foreground0 leading-relaxed">
+                  <p className="text-xs text-muted-foreground0 leading-relaxed">
                     Also teaching Digital Electronics to M.Tech students at IIPS DAVV this session — a quiet way of
                     giving back by bringing industry into academia.
                   </p>
