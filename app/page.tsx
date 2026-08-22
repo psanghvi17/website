@@ -93,32 +93,33 @@ const experience = [
   },
 ]
 
-const cardBase = "border-white/10 bg-[#111216]/95 text-slate-100 backdrop-blur shadow-[0_18px_50px_rgba(0,0,0,0.45)]"
-const cardSoft = "border-white/10 bg-[#0f1013]/85 text-slate-100 backdrop-blur"
-const badgeBase = "bg-white/10 text-slate-200 border-white/10"
+const cardBase =
+  "border-border bg-card/95 text-card-foreground backdrop-blur shadow-[0_18px_50px_rgba(0,0,0,0.08)] dark:shadow-[0_18px_50px_rgba(0,0,0,0.45)]"
+const cardSoft = "border-border bg-muted/85 text-foreground backdrop-blur"
+const badgeBase = "bg-foreground/10 text-foreground/80 border-border"
 
 export default function ResumePage() {
   return (
-    <div className="min-h-screen bg-[#0b0b0c] text-slate-100">
+    <div className="min-h-screen bg-background text-foreground">
       <div className="relative overflow-hidden">
         <div className="pointer-events-none absolute -top-32 left-1/2 h-80 w-80 -translate-x-1/2 rounded-full bg-emerald-400/25 blur-[120px] animate-glow" />
         <div className="pointer-events-none absolute top-10 right-10 h-56 w-56 rounded-full bg-amber-300/20 blur-[100px] animate-float-slow" />
         <div className="pointer-events-none absolute bottom-0 left-0 h-64 w-64 rounded-full bg-cyan-400/15 blur-[120px]" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.08),transparent_55%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(15,23,42,0.06),transparent_55%)] dark:bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.08),transparent_55%)]" />
 
         <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-12 sm:space-y-16">
           <section id="top" className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] items-start animate-fade-in">
             <div className="space-y-6">
-              <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs uppercase tracking-[0.2em] text-emerald-200">
+              <div className="inline-flex items-center gap-2 rounded-full border border-border bg-foreground/5 px-4 py-2 text-xs uppercase tracking-[0.2em] text-emerald-700 dark:text-emerald-200">
                 <Sparkles className="h-4 w-4" />
                 Senior Software Developer
               </div>
 
               <div className="space-y-4">
-                <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl leading-tight text-slate-50">
+                <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl leading-tight text-foreground">
                   Pranay Sanghvi
                 </h1>
-                <p className="text-lg sm:text-xl text-slate-300 max-w-xl">
+                <p className="text-lg sm:text-xl text-muted-foreground max-w-xl">
                   Co-founder building resilient, high-performance platforms for hiring, logistics, and enterprise transformation.
                 </p>
               </div>
@@ -131,56 +132,56 @@ export default function ResumePage() {
                   <Mail className="h-4 w-4" />
                   Reach out
                 </a>
-                <div className="inline-flex items-center gap-2 rounded-full border border-white/20 px-5 py-2 text-sm text-slate-200">
-                  <MapPin className="h-4 w-4 text-emerald-200" />
+                <div className="inline-flex items-center gap-2 rounded-full border border-border px-5 py-2 text-sm text-foreground/80">
+                  <MapPin className="h-4 w-4 text-emerald-700 dark:text-emerald-200" />
                   Indore, India
                 </div>
               </div>
 
               <div className="flex flex-wrap items-center gap-3">
                 <a
-                  className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs uppercase tracking-[0.2em] text-slate-300 hover:text-emerald-200 transition-colors"
+                  className="inline-flex items-center gap-2 rounded-full border border-border bg-foreground/5 px-4 py-2 text-xs uppercase tracking-[0.2em] text-muted-foreground hover:text-emerald-700 dark:hover:text-emerald-200 transition-colors"
                   href="#projects"
                 >
                   Featured Work
                 </a>
                 <a
-                  className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs uppercase tracking-[0.2em] text-slate-300 hover:text-emerald-200 transition-colors"
+                  className="inline-flex items-center gap-2 rounded-full border border-border bg-foreground/5 px-4 py-2 text-xs uppercase tracking-[0.2em] text-muted-foreground hover:text-emerald-700 dark:hover:text-emerald-200 transition-colors"
                   href="#journey"
                 >
                   Career Journey
                 </a>
                 <a
-                  className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs uppercase tracking-[0.2em] text-slate-300 hover:text-emerald-200 transition-colors"
+                  className="inline-flex items-center gap-2 rounded-full border border-border bg-foreground/5 px-4 py-2 text-xs uppercase tracking-[0.2em] text-muted-foreground hover:text-emerald-700 dark:hover:text-emerald-200 transition-colors"
                   href="#education"
                 >
                   Education
                 </a>
                 <a
-                  className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs uppercase tracking-[0.2em] text-slate-300 hover:text-emerald-200 transition-colors"
+                  className="inline-flex items-center gap-2 rounded-full border border-border bg-foreground/5 px-4 py-2 text-xs uppercase tracking-[0.2em] text-muted-foreground hover:text-emerald-700 dark:hover:text-emerald-200 transition-colors"
                   href="#contact"
                 >
                   Contact
                 </a>
               </div>
 
-              <div className="flex items-center gap-3 text-slate-300">
+              <div className="flex items-center gap-3 text-muted-foreground">
                 <a
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 hover:bg-white/10 hover:text-emerald-200 transition-colors"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-foreground/5 hover:bg-foreground/10 hover:text-emerald-700 dark:hover:text-emerald-200 transition-colors"
                   href="mailto:sanghvipranay17@gmail.com"
                   aria-label="Email"
                 >
                   <Mail className="h-4 w-4" />
                 </a>
                 <a
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 hover:bg-white/10 hover:text-emerald-200 transition-colors"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-foreground/5 hover:bg-foreground/10 hover:text-emerald-700 dark:hover:text-emerald-200 transition-colors"
                   href="tel:+919127396670"
                   aria-label="Phone"
                 >
                   <Phone className="h-4 w-4" />
                 </a>
                 <a
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 hover:bg-white/10 hover:text-emerald-200 transition-colors"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-foreground/5 hover:bg-foreground/10 hover:text-emerald-700 dark:hover:text-emerald-200 transition-colors"
                   href="https://www.linkedin.com/in/pranaysanghvi"
                   target="_blank"
                   rel="noreferrer"
@@ -189,7 +190,7 @@ export default function ResumePage() {
                   <Linkedin className="h-4 w-4" />
                 </a>
                 <a
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 hover:bg-white/10 hover:text-emerald-200 transition-colors"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-foreground/5 hover:bg-foreground/10 hover:text-emerald-700 dark:hover:text-emerald-200 transition-colors"
                   href="https://github.com/psanghvi17"
                   target="_blank"
                   rel="noreferrer"
@@ -210,10 +211,10 @@ export default function ResumePage() {
                     <CardContent className="p-4">
                       <div className="flex items-center justify-between">
                         <div>
-                          <div className="text-2xl font-semibold text-white">{stat.value}</div>
-                          <div className="text-xs uppercase tracking-[0.2em] text-slate-400">{stat.label}</div>
+                          <div className="text-2xl font-semibold text-foreground">{stat.value}</div>
+                          <div className="text-xs uppercase tracking-[0.2em] text-muted-foreground">{stat.label}</div>
                         </div>
-                        <stat.icon className="h-6 w-6 text-emerald-200" />
+                        <stat.icon className="h-6 w-6 text-emerald-700 dark:text-emerald-200" />
                       </div>
                     </CardContent>
                   </Card>
@@ -223,16 +224,16 @@ export default function ResumePage() {
 
             <Card className={cardBase}>
               <CardContent className="p-6 space-y-4">
-                <p className="text-slate-300 text-sm leading-relaxed">
+                <p className="text-muted-foreground text-sm leading-relaxed">
                   I lead product architecture from zero-to-one and scale existing platforms with a focus on performance,
                   reliability, and delightful UX. Known for blending engineering rigor with founder-level ownership.
                 </p>
-                <p className="text-xs text-slate-500 leading-relaxed">
+                <p className="text-xs text-foreground0 leading-relaxed">
                   Alongside Cozytech, I teach Digital Electronics to M.Tech students at IIPS DAVV (Aug–Dec 2026) —
                   bringing industry practice into the classroom so students leave industry-ready.
                 </p>
-                <div className="rounded-2xl border border-white/10 bg-[#0f1013]/80 p-4">
-                  <div className="text-xs uppercase tracking-[0.2em] text-slate-500">Focus Areas</div>
+                <div className="rounded-2xl border border-border bg-muted/80 p-4">
+                  <div className="text-xs uppercase tracking-[0.2em] text-foreground0">Focus Areas</div>
                   <div className="mt-3 flex flex-wrap gap-2">
                     {["Architecture", "Cloud", "Product Strategy", "Hiring Systems", "Integrations"].map((tag) => (
                       <Badge key={tag} className={badgeBase}>
@@ -252,21 +253,21 @@ export default function ResumePage() {
           >
             <Card className={cardBase}>
               <CardContent className="p-6 space-y-4">
-                <div className="flex items-center gap-2 text-emerald-200">
+                <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-200">
                   <GitBranch className="h-5 w-5" />
                   <span className="text-sm uppercase tracking-[0.2em]">Career Journey</span>
                 </div>
                 <div className="space-y-4">
                   {experience.map((exp) => (
-                    <div key={exp.company} className="border-l border-white/10 pl-4">
+                    <div key={exp.company} className="border-l border-border pl-4">
                       <div className="flex items-center justify-between">
                         <div>
-                          <div className="text-lg font-semibold text-white">{exp.role}</div>
-                          <div className="text-sm text-emerald-200">{exp.company}</div>
+                          <div className="text-lg font-semibold text-foreground">{exp.role}</div>
+                          <div className="text-sm text-emerald-700 dark:text-emerald-200">{exp.company}</div>
                         </div>
-                        <span className="text-xs uppercase text-slate-400">{exp.type}</span>
+                        <span className="text-xs uppercase text-muted-foreground">{exp.type}</span>
                       </div>
-                      <div className="text-xs text-slate-400 mt-1">
+                      <div className="text-xs text-muted-foreground mt-1">
                         {exp.period} · {exp.location}
                       </div>
                       <div className="mt-3 flex flex-wrap gap-2">
@@ -284,11 +285,11 @@ export default function ResumePage() {
 
             <Card className={cardBase}>
               <CardContent className="p-6 space-y-5">
-                <div className="flex items-center gap-2 text-amber-200">
+                <div className="flex items-center gap-2 text-amber-700 dark:text-amber-200">
                   <Cpu className="h-5 w-5" />
                   <span className="text-sm uppercase tracking-[0.2em]">Toolbox</span>
                 </div>
-                <p className="text-sm text-slate-300">
+                <p className="text-sm text-muted-foreground">
                   Comfortably moving from backend systems to product strategy with a strong bias for clarity and clean
                   interfaces.
                 </p>
@@ -306,7 +307,7 @@ export default function ResumePage() {
                     "Cloud-native deployments",
                     "Workflow automation",
                   ].map((item) => (
-                    <div key={item} className="rounded-xl border border-white/10 bg-[#0f1013]/80 px-4 py-3 text-sm text-slate-200">
+                    <div key={item} className="rounded-xl border border-border bg-muted/80 px-4 py-3 text-sm text-foreground/80">
                       {item}
                     </div>
                   ))}
@@ -318,10 +319,10 @@ export default function ResumePage() {
           <section id="projects" className="space-y-6 animate-fade-in" style={{ animationDelay: "240ms" }}>
             <div className="flex items-center justify-between">
               <div>
-                <div className="text-xs uppercase tracking-[0.2em] text-slate-400">Selected Work</div>
-                <h2 className="font-display text-3xl sm:text-4xl text-white">Platforms that power real operations</h2>
+                <div className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Selected Work</div>
+                <h2 className="font-display text-3xl sm:text-4xl text-foreground">Platforms that power real operations</h2>
               </div>
-              <Server className="h-7 w-7 text-emerald-200" />
+              <Server className="h-7 w-7 text-emerald-700 dark:text-emerald-200" />
             </div>
             <div className="grid gap-5 lg:grid-cols-2">
               {projects.map((project) => (
@@ -329,18 +330,18 @@ export default function ResumePage() {
                   <CardContent className="p-6 space-y-4">
                     <div className="flex items-start justify-between">
                       <div>
-                        <div className="text-xl font-semibold text-white">{project.name}</div>
-                        <div className="text-sm text-emerald-200">{project.type}</div>
-                        {project.users && <div className="text-xs text-amber-200 mt-1">{project.users}</div>}
+                        <div className="text-xl font-semibold text-foreground">{project.name}</div>
+                        <div className="text-sm text-emerald-700 dark:text-emerald-200">{project.type}</div>
+                        {project.users && <div className="text-xs text-amber-700 dark:text-amber-200 mt-1">{project.users}</div>}
                       </div>
-                      <span className="rounded-full border border-emerald-300/40 px-3 py-1 text-xs text-emerald-200">
+                      <span className="rounded-full border border-emerald-300/40 px-3 py-1 text-xs text-emerald-700 dark:text-emerald-200">
                         {project.status}
                       </span>
                     </div>
-                    <p className="text-sm text-slate-300">{project.description}</p>
+                    <p className="text-sm text-muted-foreground">{project.description}</p>
                     <div className="grid gap-3 sm:grid-cols-2">
                       <div>
-                        <div className="text-xs uppercase tracking-[0.2em] text-slate-400">Tech</div>
+                        <div className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Tech</div>
                         <div className="mt-2 flex flex-wrap gap-2">
                           {project.tech.map((tech) => (
                             <Badge key={tech} className={badgeBase}>
@@ -350,8 +351,8 @@ export default function ResumePage() {
                         </div>
                       </div>
                       <div>
-                        <div className="text-xs uppercase tracking-[0.2em] text-slate-400">Highlights</div>
-                        <ul className="mt-2 space-y-1 text-xs text-slate-300">
+                        <div className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Highlights</div>
+                        <ul className="mt-2 space-y-1 text-xs text-muted-foreground">
                           {project.features.map((feature) => (
                             <li key={feature} className="flex items-center gap-2">
                               <span className="h-1.5 w-1.5 rounded-full bg-emerald-300" />
@@ -374,15 +375,15 @@ export default function ResumePage() {
           >
             <Card className={cardBase}>
               <CardContent className="p-6 space-y-4">
-                <div className="flex items-center gap-2 text-emerald-200">
+                <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-200">
                   <Database className="h-5 w-5" />
                   <span className="text-sm uppercase tracking-[0.2em]">Education</span>
                 </div>
                 <div className="space-y-4">
-                  <div className="rounded-2xl border border-white/10 bg-[#0f1013]/80 p-5">
-                    <div className="text-lg font-semibold text-white">M.Tech Computer Science</div>
-                    <div className="text-sm text-emerald-200">Indian Institute of Technology, Guwahati</div>
-                    <div className="text-xs text-slate-400 mt-1">2016 - 2018</div>
+                  <div className="rounded-2xl border border-border bg-muted/80 p-5">
+                    <div className="text-lg font-semibold text-foreground">M.Tech Computer Science</div>
+                    <div className="text-sm text-emerald-700 dark:text-emerald-200">Indian Institute of Technology, Guwahati</div>
+                    <div className="text-xs text-muted-foreground mt-1">2016 - 2018</div>
                     <div className="mt-4 flex flex-wrap gap-2">
                       {["AI", "Information Retrieval", "Algorithms"].map((tag) => (
                         <Badge key={tag} className={badgeBase}>
@@ -391,10 +392,10 @@ export default function ResumePage() {
                       ))}
                     </div>
                   </div>
-                  <div className="rounded-2xl border border-white/10 bg-[#0f1013]/80 p-5">
-                    <div className="text-lg font-semibold text-white">Bachelor of Engineering in Information Technology</div>
-                    <div className="text-sm text-emerald-200">IET-DAVV</div>
-                    <div className="text-xs text-slate-400 mt-1">2011 - 2015</div>
+                  <div className="rounded-2xl border border-border bg-muted/80 p-5">
+                    <div className="text-lg font-semibold text-foreground">Bachelor of Engineering in Information Technology</div>
+                    <div className="text-sm text-emerald-700 dark:text-emerald-200">IET-DAVV</div>
+                    <div className="text-xs text-muted-foreground mt-1">2011 - 2015</div>
                     <div className="mt-4 flex flex-wrap gap-2">
                       {["Algorithms", "DBMS", "Operating Systems"].map((tag) => (
                         <Badge key={tag} className={badgeBase}>
@@ -409,7 +410,7 @@ export default function ResumePage() {
 
             <Card className={cardBase}>
               <CardContent className="p-6 space-y-4">
-                <div className="flex items-center gap-2 text-amber-200">
+                <div className="flex items-center gap-2 text-amber-700 dark:text-amber-200">
                   <Award className="h-5 w-5" />
                   <span className="text-sm uppercase tracking-[0.2em]">Recognition</span>
                 </div>
@@ -422,10 +423,10 @@ export default function ResumePage() {
                     { title: "GATE CSE 2016", detail: "99.71 percentile" },
                     { title: "Certified", detail: "Applied Data Science with Python - Level 2" },
                   ].map((item) => (
-                    <div key={item.title} className="rounded-2xl border border-white/10 bg-[#0f1013]/80 p-4">
+                    <div key={item.title} className="rounded-2xl border border-border bg-muted/80 p-4">
                       {item.title === "Patent Holder" ? (
                         <a
-                          className="text-sm font-semibold text-white hover:text-emerald-200 transition-colors"
+                          className="text-sm font-semibold text-foreground hover:text-emerald-700 dark:hover:text-emerald-200 transition-colors"
                           href="https://www.credly.com/badges/2a3071e0-f3d2-4470-90cc-98eba8a3dcf8/linked_in_profile"
                           target="_blank"
                           rel="noreferrer"
@@ -433,9 +434,9 @@ export default function ResumePage() {
                           {item.title}
                         </a>
                       ) : (
-                        <div className="text-sm font-semibold text-white">{item.title}</div>
+                        <div className="text-sm font-semibold text-foreground">{item.title}</div>
                       )}
-                      <div className="text-xs text-slate-300 mt-1">{item.detail}</div>
+                      <div className="text-xs text-muted-foreground mt-1">{item.detail}</div>
                     </div>
                   ))}
                 </div>
@@ -445,13 +446,13 @@ export default function ResumePage() {
 
           <section
             id="contact"
-            className="rounded-3xl border border-white/10 bg-gradient-to-r from-emerald-300/10 via-white/5 to-amber-200/10 p-6 sm:p-8 animate-fade-in"
+            className="rounded-3xl border border-border bg-gradient-to-r from-emerald-400/15 via-foreground/5 to-amber-300/15 p-6 sm:p-8 animate-fade-in"
             style={{ animationDelay: "480ms" }}
           >
             <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <div className="text-xs uppercase tracking-[0.2em] text-slate-400">Let’s build</div>
-                <h3 className="font-display text-2xl sm:text-3xl text-white">
+                <div className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Let’s build</div>
+                <h3 className="font-display text-2xl sm:text-3xl text-foreground">
                   Ready to design your next product milestone
                 </h3>
               </div>

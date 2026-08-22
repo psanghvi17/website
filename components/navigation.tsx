@@ -4,6 +4,7 @@ import { useState } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { Home, User, BookOpen, X, Menu } from "lucide-react"
+import ThemeToggle from "@/components/theme-toggle"
 
 export default function Navigation() {
   const pathname = usePathname()
@@ -31,14 +32,15 @@ export default function Navigation() {
   // Keep the teaching feedback page focused — no portfolio chrome
   if (isTeachPage) {
     return (
-      <nav className="fixed top-0 left-0 right-0 z-50 bg-[#0b0b0c]/95 backdrop-blur-md border-b border-white/10">
-        <div className="max-w-2xl mx-auto px-4 sm:px-6 h-16 flex items-center">
-          <div className="flex items-center space-x-2 text-sm text-slate-400">
-            <div className="w-7 h-7 rounded-lg border border-white/10 bg-white/5 flex items-center justify-center">
-              <span className="text-emerald-200 font-bold text-xs">P</span>
+      <nav className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-md border-b border-border">
+        <div className="max-w-2xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+          <div className="flex items-center space-x-2 text-sm text-muted-foreground">
+            <div className="w-7 h-7 rounded-lg border border-border bg-foreground/5 flex items-center justify-center">
+              <span className="text-emerald-700 dark:text-emerald-200 font-bold text-xs">P</span>
             </div>
             <span className="tracking-wide">Teaching feedback</span>
           </div>
+          <ThemeToggle />
         </div>
       </nav>
     )
@@ -63,23 +65,23 @@ export default function Navigation() {
       )}
 
       {/* Desktop Top Navigation */}
-      <nav className="hidden md:block fixed top-0 left-0 right-0 z-50 bg-[#0b0b0c]/95 backdrop-blur-md border-b border-white/10 shadow-lg">
+      <nav className="hidden md:block fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-md border-b border-border shadow-lg">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
             {/* Logo */}
             <div className="flex items-center">
               <Link
                 href="/"
-                className="flex items-center space-x-2 text-xl font-bold text-slate-100 hover:text-emerald-200 transition-colors duration-200"
+                className="flex items-center space-x-2 text-xl font-bold text-foreground hover:text-emerald-700 dark:hover:text-emerald-200 transition-colors duration-200"
               >
-                <div className="w-8 h-8 rounded-lg border border-white/10 bg-white/5 flex items-center justify-center">
-                  <span className="text-emerald-200 font-bold text-sm">P</span>
+                <div className="w-8 h-8 rounded-lg border border-border bg-foreground/5 flex items-center justify-center">
+                  <span className="text-emerald-700 dark:text-emerald-200 font-bold text-sm">P</span>
                 </div>
                 <span>Pranay</span>
               </Link>
             </div>
 
-            {/* Navigation Links */}
+            {/* Navigation Links + Theme */}
             <div className="flex items-center space-x-1">
               {navItems.map((item) => {
                 const Icon = item.icon
@@ -91,8 +93,8 @@ export default function Navigation() {
                     href={item.href}
                     className={`flex items-center space-x-2 px-4 py-2 rounded-lg font-medium transition-all duration-200 ${
                       isActive
-                        ? "bg-emerald-400/15 text-emerald-200 border border-emerald-300/30 shadow-lg"
-                        : "text-slate-300 hover:bg-white/5 hover:text-emerald-200"
+                        ? "bg-emerald-400/15 text-emerald-700 dark:text-emerald-200 border border-emerald-300/30 shadow-lg"
+                        : "text-muted-foreground hover:bg-foreground/5 hover:text-emerald-700 dark:hover:text-emerald-200"
                     }`}
                   >
                     <Icon className="w-4 h-4" />
@@ -100,6 +102,7 @@ export default function Navigation() {
                   </Link>
                 )
               })}
+              <ThemeToggle className="ml-2" />
             </div>
           </div>
         </div>
@@ -107,7 +110,7 @@ export default function Navigation() {
 
       {/* Mobile Sidebar Navigation */}
       <nav
-        className={`md:hidden fixed top-0 left-0 h-full z-50 bg-[#0b0b0c]/95 backdrop-blur-md border-r border-white/10 shadow-lg transform transition-transform duration-300 ease-in-out ${
+        className={`md:hidden fixed top-0 left-0 h-full z-50 bg-background/95 backdrop-blur-md border-r border-border shadow-lg transform transition-transform duration-300 ease-in-out ${
           isMobileMenuOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
@@ -117,11 +120,11 @@ export default function Navigation() {
           <div className="flex items-center justify-between p-4">
             <Link
               href="/"
-              className="flex items-center space-x-2 text-xl font-bold text-slate-100 hover:text-emerald-200 transition-colors duration-200"
+              className="flex items-center space-x-2 text-xl font-bold text-foreground hover:text-emerald-700 dark:hover:text-emerald-200 transition-colors duration-200"
               onClick={closeMobileMenu}
             >
-              <div className="w-8 h-8 rounded-lg border border-white/10 bg-white/5 flex items-center justify-center">
-                <span className="text-emerald-200 font-bold text-sm">P</span>
+              <div className="w-8 h-8 rounded-lg border border-border bg-foreground/5 flex items-center justify-center">
+                <span className="text-emerald-700 dark:text-emerald-200 font-bold text-sm">P</span>
               </div>
               <span>Pranay</span>
             </Link>
@@ -129,7 +132,7 @@ export default function Navigation() {
             {/* Mobile Close Button */}
             <button
               onClick={closeMobileMenu}
-              className="p-2 rounded-lg text-slate-300 hover:bg-white/5 hover:text-emerald-200 transition-colors duration-200"
+              className="p-2 rounded-lg text-muted-foreground hover:bg-foreground/5 hover:text-emerald-700 dark:hover:text-emerald-200 transition-colors duration-200"
             >
               <X className="w-6 h-6" />
             </button>
@@ -149,8 +152,8 @@ export default function Navigation() {
                     onClick={closeMobileMenu}
                     className={`flex items-center space-x-3 px-4 py-3 rounded-lg font-medium transition-all duration-200 ${
                       isActive
-                        ? "bg-emerald-400/15 text-emerald-200 border border-emerald-300/30 shadow-lg"
-                        : "text-slate-300 hover:bg-white/5 hover:text-emerald-200"
+                        ? "bg-emerald-400/15 text-emerald-700 dark:text-emerald-200 border border-emerald-300/30 shadow-lg"
+                        : "text-muted-foreground hover:bg-foreground/5 hover:text-emerald-700 dark:hover:text-emerald-200"
                     }`}
                   >
                     <Icon className="w-5 h-5" />
@@ -167,11 +170,16 @@ export default function Navigation() {
       <div className="fixed top-4 left-4 z-50 md:hidden">
         <button
           onClick={toggleMobileMenu}
-          className="p-2 rounded-lg bg-[#0b0b0c]/90 backdrop-blur-md border border-white/10 shadow-lg text-slate-200 hover:bg-white/5 hover:text-emerald-200 transition-colors duration-200"
+          className="p-2 rounded-lg bg-background/90 backdrop-blur-md border border-border shadow-lg text-foreground hover:bg-foreground/5 hover:text-emerald-700 dark:hover:text-emerald-200 transition-colors duration-200"
         >
           <Menu className="w-6 h-6" />
         </button>
       </div>
+
+      {/* Mobile Theme Toggle — top right */}
+      <div className="fixed top-4 right-4 z-50 md:hidden">
+        <ThemeToggle />
+      </div>
     </>
   )
-} 
+}

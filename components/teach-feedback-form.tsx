@@ -6,8 +6,8 @@ import { Loader2, Send } from "lucide-react"
 
 const topics = ["Pace", "Clarity", "Examples", "Assignments", "Other"] as const
 
-const badgeBase = "bg-white/10 text-slate-200 border-white/10 cursor-pointer hover:bg-white/15 transition-colors"
-const badgeActive = "bg-emerald-400/20 text-emerald-100 border-emerald-300/40 cursor-pointer"
+const badgeBase = "bg-foreground/10 text-foreground/80 border-border cursor-pointer hover:bg-foreground/15 transition-colors"
+const badgeActive = "bg-emerald-400/20 text-emerald-800 dark:text-emerald-100 border-emerald-300/40 cursor-pointer"
 
 export default function TeachFeedbackForm() {
   const [topic, setTopic] = useState<(typeof topics)[number] | null>(null)
@@ -87,14 +87,14 @@ export default function TeachFeedbackForm() {
   if (status === "success") {
     return (
       <div className="rounded-2xl border border-emerald-300/30 bg-emerald-400/10 p-6 space-y-3">
-        <p className="text-emerald-100 font-medium">Message received — thank you.</p>
-        <p className="text-sm text-slate-300">
+        <p className="text-emerald-800 dark:text-emerald-100 font-medium">Message received — thank you.</p>
+        <p className="text-sm text-muted-foreground">
           Your note was sent anonymously. I read these carefully and use them to improve the class.
         </p>
         <button
           type="button"
           onClick={() => setStatus("idle")}
-          className="text-sm text-emerald-200 underline-offset-4 hover:underline"
+          className="text-sm text-emerald-700 dark:text-emerald-200 underline-offset-4 hover:underline"
         >
           Send another note
         </button>
@@ -105,7 +105,7 @@ export default function TeachFeedbackForm() {
   return (
     <form onSubmit={onSubmit} className="space-y-6" noValidate>
       <div className="space-y-3">
-        <label className="text-xs uppercase tracking-[0.2em] text-slate-400">Optional topic</label>
+        <label className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Optional topic</label>
         <div className="flex flex-wrap gap-2">
           {topics.map((item) => (
             <Badge
@@ -120,7 +120,7 @@ export default function TeachFeedbackForm() {
       </div>
 
       <div className="space-y-2">
-        <label htmlFor="feedback" className="text-xs uppercase tracking-[0.2em] text-slate-400">
+        <label htmlFor="feedback" className="text-xs uppercase tracking-[0.2em] text-muted-foreground">
           Your message
         </label>
         <textarea
@@ -131,10 +131,10 @@ export default function TeachFeedbackForm() {
           rows={7}
           maxLength={2000}
           placeholder="What’s unclear, too fast, missing examples, or hard to follow? Be as specific as you like — no name needed."
-          className="w-full resize-y rounded-2xl border border-white/10 bg-[#0f1013]/90 px-4 py-3 text-sm text-slate-100 placeholder:text-slate-500 outline-none ring-emerald-300/0 transition focus:border-emerald-300/40 focus:ring-2 focus:ring-emerald-300/20"
+          className="w-full resize-y rounded-2xl border border-border bg-muted/90 px-4 py-3 text-sm text-foreground placeholder:text-foreground0 outline-none ring-emerald-300/0 transition focus:border-emerald-300/40 focus:ring-2 focus:ring-emerald-300/20"
           required
         />
-        <div className="flex justify-between text-xs text-slate-500">
+        <div className="flex justify-between text-xs text-foreground0">
           <span>Anonymous · no login · no email collected</span>
           <span>{message.length}/2000</span>
         </div>

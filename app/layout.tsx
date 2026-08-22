@@ -3,6 +3,7 @@ import { Fraunces, Space_Grotesk } from 'next/font/google'
 import './globals.css'
 import Navigation from '@/components/navigation'
 import TeachHostRedirect from '@/components/teach-host-redirect'
+import { ThemeProvider } from '@/components/theme-provider'
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ['latin'],
@@ -52,16 +53,18 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={`${spaceGrotesk.variable} ${fraunces.variable}`}>
+    <html lang="en" className={`${spaceGrotesk.variable} ${fraunces.variable}`} suppressHydrationWarning>
       <head>
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
       </head>
       <body className="font-sans">
-        <TeachHostRedirect />
-        <Navigation />
-        <main className="pt-16 md:pt-16">
-          {children}
-        </main>
+        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
+          <TeachHostRedirect />
+          <Navigation />
+          <main className="pt-16 md:pt-16">
+            {children}
+          </main>
+        </ThemeProvider>
       </body>
     </html>
   )
