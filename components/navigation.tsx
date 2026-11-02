@@ -10,6 +10,9 @@ export default function Navigation() {
   const pathname = usePathname()
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const isTeachPage = pathname === "/teach" || pathname === "/teach/"
+  const isResumePage = pathname === "/resume" || pathname === "/resume/"
+
+  if (isResumePage) return null
 
   const navItems = [
     {
