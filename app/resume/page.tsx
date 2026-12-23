@@ -187,7 +187,8 @@ export default function ResumePage() {
             </p>
             <p>
               I have an M.Tech in Computer Science from IIT Guwahati and a B.E. in Information Technology from IET-DAVV.
-              I also teach Digital Electronics to M.Tech students at IIPS DAVV.
+              I also teach Digital Electronics to M.Tech students at IIPS DAVV, and a course on Data Science with
+              Python.
             </p>
           </div>
         </section>
@@ -298,6 +299,8 @@ export default function ResumePage() {
             <p className="mt-0.5 leading-relaxed text-muted">
               Aug – Dec 2026. Bringing industry practice into the classroom so students leave industry-ready.
             </p>
+            <h3 className="mt-6 text-[1.0625rem] font-semibold print:mt-2">Data Science with Python</h3>
+            <p className="mt-0.5 leading-relaxed text-muted">Aug – Dec 2026</p>
           </section>
         </div>
 
