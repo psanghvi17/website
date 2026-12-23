@@ -13,7 +13,7 @@ const items = [
 
 export default function Navigation() {
   const pathname = usePathname()
-  const isTeachPage = pathname.startsWith("/teach")
+  const isTeachPage = /^\/teach(\/|$)/.test(pathname)
 
   // The resume carries its own section nav.
   if (pathname.startsWith("/resume")) return null

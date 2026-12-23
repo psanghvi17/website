@@ -15,6 +15,7 @@
     --hero-title: 42 23 54;
     --sky: 200 233 255;
     --road: 66 46 82;
+    --board: 30 84 66;
     --outline: 42 23 54;
     --sun: 255 214 102;
     --rose: 255 184 205;
@@ -35,6 +36,7 @@
     --hero-title: 255 200 60;
     --sky: 23 33 70;
     --road: 92 72 122;
+    --board: 20 54 44;
     --outline: 170 144 208;
     --sun: 98 66 8;
     --rose: 112 32 66;
@@ -139,7 +141,7 @@
   html,
   body {
     background: #fff !important;
-    font-size: 11.3px;
+    font-size: 11.1px;
     print-color-adjust: exact;
     -webkit-print-color-adjust: exact;
   }

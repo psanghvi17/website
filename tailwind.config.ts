@@ -19,6 +19,7 @@ const config: Config = {
         "hero-title": token("hero-title"),
         sky: token("sky"),
         road: token("road"),
+        board: token("board"),
         // Panel backgrounds: bright by day, deep by night. Text on them is always ink.
         sun: token("sun"),
         rose: token("rose"),

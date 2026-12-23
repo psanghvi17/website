@@ -6,7 +6,7 @@ const COURSE_MATERIALS_URL = "https://drive.google.com/drive/folders/1kK0EpMYsvI
 
 const title = "Anonymous teaching feedback | Pranay Sanghvi"
 const description =
-  "Privately share what’s hard to follow in Digital Electronics. Anonymous notes for M.Tech students at IIPS DAVV."
+  "Privately share what’s hard to follow in class. Anonymous notes from Pranay’s students at IIPS DAVV."
 
 export const metadata: Metadata = {
   title,
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 export default function TeachFeedbackPage() {
   return (
     <main id="content" className="mx-auto max-w-2xl px-5 py-12 sm:px-8 sm:py-16">
-      <p className="font-medium text-accent">Digital Electronics, IIPS DAVV</p>
+      <p className="font-medium text-accent">For all my students at IIPS DAVV</p>
       <h1 className="display mt-2 text-5xl sm:text-6xl">Tell me what’s not working</h1>
       <p className="mt-5 text-lg leading-relaxed text-muted">
         Your note comes straight to my inbox without your name or email. Keep it constructive and about the class, and
@@ -46,8 +46,6 @@ export default function TeachFeedbackPage() {
         </span>
         <ArrowUpRight className="h-5 w-5 shrink-0 text-muted" aria-hidden />
       </a>
-
-      <p className="mt-8 text-[15px] text-muted">August to December 2026 session</p>
     </main>
   )
 }

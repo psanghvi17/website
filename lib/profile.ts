@@ -62,14 +62,12 @@ export const experience = [
 export const projects = {
   recruitPro: {
     name: "RecruitPro",
-    description:
-      "End-to-end recruitment management with payroll and SEPA automation. Live with 550+ active users.",
+    description: "End-to-end recruitment management with payroll and SEPA automation. Live with 550+ active users.",
     tags: ["Node.js", "PostgreSQL", "Docker", "Microservices"],
   },
   customWise: {
     name: "CustomWise",
-    description:
-      "Customs broker integration with UK and Ireland government systems, including safety and security.",
+    description: "Customs broker integration with UK and Ireland government systems, including safety and security.",
     tags: ["SOAP", "XML", "HMRC", "Revenue Ireland"],
   },
   evaluation: {
@@ -104,6 +102,21 @@ export const education = [
     topics: "Algorithms, DBMS, Operating Systems",
   },
 ]
+
+export const teaching = {
+  digitalElectronics: {
+    course: "Digital Electronics",
+    months: "Aug – Dec",
+    year: "2026",
+    place: "M.Tech 1st semester, IIPS DAVV",
+  },
+  dataScience: {
+    course: "Data Science with Python",
+    months: "Jan – May",
+    year: "2027",
+    place: "M.Tech 4th semester, IIPS DAVV",
+  },
+}
 
 export const patent = {
   number: "US 11,093,239 B1",

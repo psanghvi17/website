@@ -187,8 +187,8 @@ export default function ResumePage() {
             </p>
             <p>
               I have an M.Tech in Computer Science from IIT Guwahati and a B.E. in Information Technology from IET-DAVV.
-              I also teach Digital Electronics to M.Tech students at IIPS DAVV, and a course on Data Science with
-              Python.
+              I also teach M.Tech students at IIPS DAVV: Digital Electronics in 2026, and Data Science with Python from
+              January 2027.
             </p>
           </div>
         </section>
@@ -295,12 +295,18 @@ export default function ResumePage() {
           <section id="teaching" className={`${section} break-inside-avoid`}>
             <SectionTitle icon={BookOpen}>Teaching</SectionTitle>
             <h3 className="text-[1.0625rem] font-semibold">Digital Electronics</h3>
-            <p className="text-accent">IIPS DAVV, M.Tech</p>
+            <p className="text-accent">M.Tech 1st semester, IIPS DAVV</p>
             <p className="mt-0.5 leading-relaxed text-muted">
               Aug – Dec 2026. Bringing industry practice into the classroom so students leave industry-ready.
             </p>
             <h3 className="mt-6 text-[1.0625rem] font-semibold print:mt-2">Data Science with Python</h3>
-            <p className="mt-0.5 leading-relaxed text-muted">Aug – Dec 2026</p>
+            <p className="text-accent">M.Tech 4th semester, IIPS DAVV</p>
+            <p className="mt-0.5 leading-relaxed text-muted">Jan – May 2027</p>
+            <p className="mt-4 print:hidden">
+              <Link href="/teaching/" className="link">
+                My teaching journey
+              </Link>
+            </p>
           </section>
         </div>
 

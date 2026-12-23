@@ -220,11 +220,15 @@ export default function HomePage() {
               <div>
                 <h3 className="display text-3xl">I teach a little</h3>
                 <p className="mt-2 text-lg leading-relaxed">
-                  Digital Electronics for M.Tech students at IIPS DAVV, plus a Data Science with Python course. August
-                  to December 2026.{" "}
-                  <Link href="/teach/" className="link">
-                    Student feedback
+                  Digital Electronics in 2026, then Data Science with Python in 2027. Here’s{" "}
+                  <Link href="/teaching/" className="link">
+                    my teaching journey
                   </Link>
+                  , and a place for{" "}
+                  <Link href="/teach/" className="link">
+                    student feedback
+                  </Link>
+                  .
                 </p>
               </div>
             </div>

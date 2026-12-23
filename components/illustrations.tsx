@@ -179,6 +179,76 @@ export function Mug(props: Props) {
   )
 }
 
+export function Chip(props: Props) {
+  return (
+    <svg viewBox="0 0 120 100" aria-hidden {...props}>
+      <path
+        d="M42 8V92M60 8V92M78 8V92M18 32H102M18 50H102M18 68H102"
+        stroke={SUN}
+        strokeWidth="6"
+        strokeLinecap="round"
+      />
+      <rect x="28" y="18" width="64" height="64" rx="12" fill={GREEN} />
+      <rect x="37" y="27" width="46" height="46" rx="8" fill={WHITE} />
+      <Smile x={60} y={49} s={1.3} />
+    </svg>
+  )
+}
+
+export function Snake(props: Props) {
+  return (
+    <svg viewBox="0 0 120 100" aria-hidden {...props}>
+      <path
+        d="M12 84H84Q100 84 100 71T84 58H50Q36 58 36 45V34"
+        fill="none"
+        stroke={BLUE}
+        strokeWidth="15"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path d="M30 84H34M52 84H56M74 84H78M58 58H62M80 58H84" stroke={SUN} strokeWidth="15" />
+      <rect x="12" y="6" width="52" height="38" rx="19" fill={BLUE} />
+      <Smile x={38} y={24} s={1.15} color={WHITE} />
+    </svg>
+  )
+}
+
+/** Pranay at the front of the class, pointing right, with a book under his arm. */
+export function Teacher(props: Props) {
+  return (
+    <svg viewBox="0 0 160 170" aria-hidden {...props}>
+      {/* Pointer */}
+      <path d="M116 92L152 58" stroke={SUN} strokeWidth="4.5" strokeLinecap="round" />
+      <circle cx="153" cy="57" r="4.5" fill={WHITE} />
+      {/* Legs and shoes */}
+      <path d="M58 122H100V150H84V134H74V150H58Z" fill={BLUE} />
+      <path d="M52 154Q52 146 62 146H75V154ZM83 154V146H96Q106 146 106 154Z" fill={WHITE} />
+      {/* Jumper, with the pointing arm */}
+      <path d="M50 128V98Q50 76 72 76H88Q104 76 108 90L112 98" fill={PINK} />
+      <path d="M50 128V98Q50 76 72 76H88Q106 76 106 98V128Z" fill={PINK} />
+      <path
+        d="M97 88L106 104L118 91"
+        fill="none"
+        stroke={PINK}
+        strokeWidth="14"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <circle cx="118" cy="91" r="7" fill="#C9C9C9" />
+      {/* Head and collar */}
+      <image href="/pranay-head.webp" x="48" y="0" width="62" height="81.8" />
+      <path d="M62 76L79 92L96 76L90 72L79 82L68 72Z" fill={WHITE} />
+      {/* Book, tucked under the other arm */}
+      <g transform="rotate(-10 48 112)">
+        <rect x="32" y="96" width="32" height="40" rx="4" fill={GREEN} stroke={WHITE} strokeWidth="2.5" />
+        <path d="M40 106H56M40 113H51" stroke={WHITE} strokeWidth="3" strokeLinecap="round" />
+      </g>
+      <path d="M56 92Q42 104 50 118" fill="none" stroke={PINK} strokeWidth="13" strokeLinecap="round" />
+      <circle cx="52" cy="120" r="6.5" fill="#C9C9C9" />
+    </svg>
+  )
+}
+
 /** An auto-rickshaw facing right, open at the side, with Pranay driving. */
 export function Rickshaw(props: Props) {
   return (

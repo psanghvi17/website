@@ -16,7 +16,9 @@ npm run build      # type-checks and writes the static site to out/
 | --- | --- |
 | `lib/profile.ts` | Jobs, projects, education, patent and contact links. Edit facts here first. |
 | `app/page.tsx` | Home page, including the project cards |
-| `components/journey.tsx` | The scrolling career road. Its stops are listed at the top. |
+| `components/journey.tsx` | The stops on the career road |
+| `components/teaching-journey.tsx` | The stops on the teaching road, shown at `/teaching` |
+| `components/road.tsx` | The scrolling path both of those use: a road with a rickshaw, or a chalk line with a teacher |
 | `components/illustrations.tsx` | All the drawings, including the rickshaw |
 | `components/high-five.tsx` | The high-five button |
 | `app/resume/page.tsx` | One-page resume, with print styles |
