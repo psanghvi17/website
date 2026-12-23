@@ -1,69 +1,69 @@
-import type { Metadata } from 'next'
-import { Fraunces, Space_Grotesk } from 'next/font/google'
-import './globals.css'
-import Navigation from '@/components/navigation'
-import TeachHostRedirect from '@/components/teach-host-redirect'
-import { ThemeProvider } from '@/components/theme-provider'
+import type { Metadata, Viewport } from "next"
+import { Baloo_2, Mukta } from "next/font/google"
+import "./globals.css"
+import Navigation from "@/components/navigation"
+import TeachHostRedirect from "@/components/teach-host-redirect"
+import { ThemeProvider } from "@/components/theme-provider"
+import { site } from "@/lib/profile"
 
-const spaceGrotesk = Space_Grotesk({
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-sans',
-})
+const baloo = Baloo_2({ subsets: ["latin"], display: "swap", variable: "--font-display" })
+const mukta = Mukta({ subsets: ["latin"], weight: ["400", "700"], display: "swap", variable: "--font-body" })
 
-const fraunces = Fraunces({
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-serif',
-})
+/**
+ * If one of the site's scripts fails to download before React starts, nothing on the page
+ * responds and app/error.tsx never gets a chance to run. Reload once, sharing its limit.
+ */
+const reloadOnce = `addEventListener("error",function(e){var t=e.target;if(!t||t.tagName!=="SCRIPT"||!/\\/_next\\//.test(t.src))return;try{var k="last-auto-reload",n=Date.now();if(n-Number(sessionStorage.getItem(k)||0)>6e5){sessionStorage.setItem(k,String(n));location.reload()}}catch(_){}},true)`
+
+const ogImage = {
+  url: "/og.png",
+  width: 1200,
+  height: 630,
+  alt: "Pranay Sanghvi, software developer and co-founder of Cozytech",
+}
 
 export const metadata: Metadata = {
-  title: 'Pranay Sanghvi | Senior Software Developer',
-  description:
-    'Co-founder building resilient, high-performance platforms for hiring, logistics, and enterprise transformation.',
-  metadataBase: new URL('https://thepranay.com'),
+  metadataBase: new URL(site.url),
+  title: site.title,
+  description: site.description,
+  icons: {
+    icon: { url: "/favicon.svg", type: "image/svg+xml" },
+    apple: "/apple-touch-icon.png",
+  },
   openGraph: {
-    title: 'Pranay Sanghvi | Senior Software Developer',
-    description:
-      'Co-founder building resilient, high-performance platforms for hiring, logistics, and enterprise transformation.',
-    url: 'https://thepranay.com',
-    siteName: 'Pranay Sanghvi',
-    images: [
-      {
-        url: '/og-pranay.png',
-        width: 1200,
-        height: 630,
-        alt: 'Pranay Sanghvi portfolio preview',
-      },
-    ],
-    type: 'website',
+    title: site.title,
+    description: site.description,
+    url: site.url,
+    siteName: "Pranay Sanghvi",
+    images: [ogImage],
+    type: "website",
   },
   twitter: {
-    card: 'summary_large_image',
-    title: 'Pranay Sanghvi | Senior Software Developer',
-    description:
-      'Co-founder building resilient, high-performance platforms for hiring, logistics, and enterprise transformation.',
-    images: ['/og-pranay.png'],
+    card: "summary_large_image",
+    title: site.title,
+    description: site.description,
+    images: [ogImage.url],
   },
 }
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode
-}>) {
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffc429" },
+    { media: "(prefers-color-scheme: dark)", color: "#2d193f" },
+  ],
+}
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${spaceGrotesk.variable} ${fraunces.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${baloo.variable} ${mukta.variable}`} suppressHydrationWarning>
       <head>
-        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <script dangerouslySetInnerHTML={{ __html: reloadOnce }} />
       </head>
-      <body className="font-sans">
-        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
+      <body>
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
           <TeachHostRedirect />
           <Navigation />
-          <main className="pt-16 md:pt-16">
-            {children}
-          </main>
+          {children}
         </ThemeProvider>
       </body>
     </html>

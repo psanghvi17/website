@@ -2,60 +2,121 @@
 @tailwind components;
 @tailwind utilities;
 
-body {
-  font-family: var(--font-sans);
-}
+@layer base {
+  :root {
+    --ground: 255 255 255;
+    --surface: 249 245 252;
+    --line: 226 216 235;
+    --ink: 42 23 54;
+    --muted: 98 80 110;
+    --accent: 196 24 88;
+    --on-accent: 255 255 255;
+    --hero: 255 196 41;
+    --hero-title: 42 23 54;
+    --sky: 200 233 255;
+    --road: 66 46 82;
+    --outline: 42 23 54;
+    --sun: 255 214 102;
+    --rose: 255 184 205;
+    --leaf: 168 232 196;
+    --lilac: 220 205 255;
+    color-scheme: light;
+  }
 
-html {
-  scroll-behavior: smooth;
-}
+  .dark {
+    --ground: 28 16 38;
+    --surface: 41 26 55;
+    --line: 72 52 92;
+    --ink: 251 245 255;
+    --muted: 192 174 206;
+    --accent: 255 143 177;
+    --on-accent: 46 10 26;
+    --hero: 45 25 63;
+    --hero-title: 255 200 60;
+    --sky: 23 33 70;
+    --road: 92 72 122;
+    --outline: 170 144 208;
+    --sun: 98 66 8;
+    --rose: 112 32 66;
+    --leaf: 17 82 58;
+    --lilac: 71 50 128;
+    color-scheme: dark;
+  }
 
-@layer utilities {
-  .text-balance {
+  * {
+    @apply border-line;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-ground font-sans text-ink antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
     text-wrap: balance;
   }
-  
-  .animate-fade-in {
-    animation: fadeIn 0.7s ease-out forwards;
+
+  p {
+    text-wrap: pretty;
   }
 
-  .animate-float-slow {
-    animation: floatSlow 14s ease-in-out infinite;
+  ::selection {
+    background: #ff5c8d;
+    color: #2a1736;
   }
 
-  .animate-glow {
-    animation: glow 8s ease-in-out infinite;
-  }
-  
-  @keyframes fadeIn {
-    from {
-      opacity: 0;
-      transform: translateY(40px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
+  :focus-visible {
+    outline: 3px solid rgb(var(--ink));
+    outline-offset: 3px;
+    border-radius: 8px;
   }
 
-  @keyframes floatSlow {
-    0%,
-    100% {
-      transform: translateY(0px);
-    }
-    50% {
-      transform: translateY(-12px);
-    }
+  [id] {
+    scroll-margin-top: 5rem;
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-[1120px] px-5 sm:px-8;
   }
 
-  @keyframes glow {
-    0%,
-    100% {
-      opacity: 0.35;
-    }
-    50% {
-      opacity: 0.7;
-    }
+  .display {
+    @apply font-display font-bold;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+
+  .link {
+    @apply underline decoration-accent/60 decoration-2 underline-offset-4 transition-colors hover:text-accent hover:decoration-accent;
+  }
+
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-[17px] font-bold transition-transform duration-200 hover:-rotate-2 hover:scale-105 active:scale-95 motion-reduce:transform-none;
+  }
+
+  .btn-primary {
+    @apply btn bg-accent text-on-accent;
+  }
+
+  .btn-quiet {
+    @apply btn border-2 border-ink text-ink;
+  }
+}
+
+.rickshaw-bounce {
+  animation: rickshaw-bounce 0.45s ease-in-out infinite alternate;
+}
+
+@keyframes rickshaw-bounce {
+  to {
+    transform: translateY(-2.5px);
   }
 }
 
@@ -63,96 +124,23 @@ html {
   html {
     scroll-behavior: auto;
   }
-  .animate-fade-in,
-  .animate-float-slow,
-  .animate-glow {
-    animation: none !important;
+
+  .rickshaw-bounce {
+    animation: none;
   }
 }
 
-@layer base {
-  :root {
-    /* Cool light surfaces — matches the emerald/amber accent system */
-    --background: 220 16% 96%;
-    --foreground: 222 47% 11%;
-    --card: 0 0% 100%;
-    --card-foreground: 222 47% 11%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 11%;
-    --primary: 222 47% 11%;
-    --primary-foreground: 210 40% 98%;
-    --secondary: 220 14% 93%;
-    --secondary-foreground: 222 47% 11%;
-    --muted: 220 14% 93%;
-    --muted-foreground: 215 16% 40%;
-    --accent: 220 14% 93%;
-    --accent-foreground: 222 47% 11%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 220 13% 86%;
-    --input: 220 13% 86%;
-    --ring: 160 84% 39%;
-    --chart-1: 12 76% 61%;
-    --chart-2: 173 58% 39%;
-    --chart-3: 197 37% 24%;
-    --chart-4: 43 74% 66%;
-    --chart-5: 27 87% 67%;
-    --radius: 0.5rem;
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 240 5.9% 10%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 4.8% 95.9%;
-    --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
-  .dark {
-    /* Matches existing dark portfolio look (#0b0b0c / #111216 / #0f1013) */
-    --background: 240 5% 4%;
-    --foreground: 210 40% 96%;
-    --card: 230 12% 8%;
-    --card-foreground: 210 40% 96%;
-    --popover: 230 12% 8%;
-    --popover-foreground: 210 40% 96%;
-    --primary: 210 40% 98%;
-    --primary-foreground: 240 5% 4%;
-    --secondary: 230 8% 12%;
-    --secondary-foreground: 210 40% 96%;
-    --muted: 230 8% 6%;
-    --muted-foreground: 215 16% 65%;
-    --accent: 230 8% 12%;
-    --accent-foreground: 210 40% 96%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 100% / 0.1;
-    --input: 0 0% 100% / 0.1;
-    --ring: 158 64% 52%;
-    --chart-1: 220 70% 50%;
-    --chart-2: 160 60% 45%;
-    --chart-3: 30 80% 55%;
-    --chart-4: 280 65% 60%;
-    --chart-5: 340 75% 55%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
+@page {
+  size: A4;
+  margin: 10mm 14mm;
 }
 
-@layer base {
-  * {
-    @apply border-border;
-  }
+@media print {
+  html,
   body {
-    @apply bg-background text-foreground;
-  }
-
-  .font-display {
-    font-family: var(--font-serif);
+    background: #fff !important;
+    font-size: 11.5px;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
   }
 }

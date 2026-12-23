@@ -1,477 +1,280 @@
-import {
-  Award,
-  Calendar,
-  Cpu,
-  Database,
-  GitBranch,
-  Github,
-  Linkedin,
-  Mail,
-  MapPin,
-  Phone,
-  Server,
-  Sparkles,
-  Users,
-  Zap,
-} from "lucide-react"
-import { Card, CardContent } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
+import Link from "next/link"
+import { ArrowUpRight, Mail } from "lucide-react"
+import CopyEmail from "@/components/copy-email"
+import HighFive from "@/components/high-five"
+import { Customs, House, Payday, Questions, Reviews } from "@/components/illustrations"
+import Journey from "@/components/journey"
+import { education, links, patent, projects, site } from "@/lib/profile"
 
-const skills = [
-  "Node.js",
-  "Python",
-  "PostgreSQL",
-  "Docker",
-  "Microservices",
-  "MongoDB",
-  "Cloud Deployment",
-  "Systems Design",
-  "Observability",
-  "API Architecture",
-]
+export const metadata = { alternates: { canonical: "/" } }
 
-const projects = [
+const work = [
   {
-    name: "RecruitPro",
-    type: "SaaS Platform",
-    users: "550+ Active Users",
-    description: "End-to-end recruitment management with payroll and SEPA automation.",
-    tech: ["Node.js", "PostgreSQL", "Docker", "Microservices"],
-    features: ["Candidate onboarding", "Timesheets", "Payroll & SEPA", "Invoice generation"],
-    status: "Live",
+    title: "Payday, minus the headache",
+    name: projects.recruitPro.name,
+    body: "takes a recruitment firm from hiring someone to timesheets, SEPA payroll and the client’s invoice. More than 550 people use it.",
+    tags: projects.recruitPro.tags,
+    demo: "recruitpro",
+    Art: Payday,
+    color: "bg-sun",
+    size: "lg:col-span-3",
   },
   {
-    name: "CustomWise",
-    type: "Integration Platform",
-    description: "Customs broker integration with UK and Ireland government systems.",
-    tech: ["SOAP", "XML", "HMRC API", "Revenue Ireland"],
-    features: ["Multi-agency integration", "Safety & security module", "Real-time processing"],
-    status: "Live",
+    title: "Customs forms that behave",
+    name: projects.customWise.name,
+    body: "lets customs brokers get on with their day while it does the talking to the UK and Irish government systems.",
+    tags: projects.customWise.tags,
+    demo: "customwise",
+    Art: Customs,
+    color: "bg-sky",
+    size: "lg:col-span-3",
   },
   {
-    name: "Employee Evaluation System",
-    type: "Enterprise Tool",
-    description: "Performance management suite with analytics-driven reporting.",
-    tech: ["Express.js", "App Connect", "PostgreSQL"],
-    features: ["Performance tracking", "Report generation", "Admin dashboard"],
-    status: "Live",
+    title: "Tax questions, answered",
+    name: projects.revenueAssistant.name,
+    body: "looks through the guidance on revenue.ie so you don’t have to, then answers from what it finds.",
+    tags: projects.revenueAssistant.tags,
+    demo: "revenue-assistant",
+    Art: Questions,
+    color: "bg-rose",
+    size: "lg:col-span-2",
   },
   {
-    name: "Architectural CRM",
-    type: "Custom Solution",
-    description: "Project management and client portal for architectural firms.",
-    tech: ["Node.js", "MongoDB", "Custom Workflow Engine"],
-    features: ["Project management", "Client portal", "Attendance tracking"],
-    status: "Live",
+    title: "Reviews without the dread",
+    name: projects.evaluation.name,
+    body: "tracks performance in one dashboard and puts the reports together for you.",
+    tags: projects.evaluation.tags,
+    demo: "evaulate",
+    Art: Reviews,
+    color: "bg-leaf",
+    size: "lg:col-span-2",
+  },
+  {
+    title: "A happy home for architects",
+    name: projects.crm.name,
+    body: "keeps projects and attendance in one place, and gives clients a portal of their own.",
+    tags: projects.crm.tags,
+    demo: "architectural-crm",
+    Art: House,
+    color: "bg-lilac",
+    size: "md:col-span-2 lg:col-span-2",
   },
 ]
 
-const experience = [
-  {
-    role: "Co-Founder",
-    company: "Cozytech",
-    period: "11/2022 - Present",
-    location: "Indore, India",
-    type: "Startup",
-    highlights: ["Led a team of 6 engineers", "10+ successful launches", "Full-stack architecture"],
-  },
-  {
-    role: "Sr. Software Developer",
-    company: "Kyndryl Labs",
-    period: "09/2021 - 11/2022",
-    location: "Indore, India",
-    type: "Enterprise",
-    highlights: ["Software defined migration", "Cloud modernization", "Enterprise solutions"],
-  },
-  {
-    role: "Software Developer",
-    company: "IBM GTS Labs",
-    period: "07/2018 - 08/2021",
-    location: "Indore, India",
-    type: "Enterprise",
-    highlights: ["Microservices architecture", "Service automation", "Migration tools"],
-  },
-]
+const personSchema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Pranay Sanghvi",
+  url: site.url,
+  image: `${site.url}/pranay.jpg`,
+  jobTitle: "Co-founder and senior software developer",
+  email: `mailto:${links.email}`,
+  worksFor: { "@type": "Organization", name: "Cozytech", url: links.cozytech },
+  alumniOf: education.map((e) => ({ "@type": "CollegeOrUniversity", name: e.school })),
+  address: { "@type": "PostalAddress", addressLocality: "Indore", addressCountry: "IN" },
+  sameAs: [links.linkedin, links.github],
+}
 
-const cardBase =
-  "border-border bg-card/95 text-card-foreground backdrop-blur shadow-[0_18px_50px_rgba(0,0,0,0.08)] dark:shadow-[0_18px_50px_rgba(0,0,0,0.45)]"
-const cardSoft = "border-border bg-muted/85 text-foreground backdrop-blur"
-const badgeBase = "bg-foreground/10 text-foreground/80 border-border"
-
-export default function ResumePage() {
+function External({ href, children }: { href: string; children: React.ReactNode }) {
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <div className="relative overflow-hidden">
-        <div className="pointer-events-none absolute -top-32 left-1/2 h-80 w-80 -translate-x-1/2 rounded-full bg-emerald-400/25 blur-[120px] animate-glow" />
-        <div className="pointer-events-none absolute top-10 right-10 h-56 w-56 rounded-full bg-amber-300/20 blur-[100px] animate-float-slow" />
-        <div className="pointer-events-none absolute bottom-0 left-0 h-64 w-64 rounded-full bg-cyan-400/15 blur-[120px]" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(15,23,42,0.06),transparent_55%)] dark:bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.08),transparent_55%)]" />
+    <a href={href} target="_blank" rel="noreferrer" className="link">
+      {children}
+    </a>
+  )
+}
 
-        <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-12 sm:space-y-16">
-          <section id="top" className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] items-start animate-fade-in">
-            <div className="space-y-6">
-              <div className="inline-flex items-center gap-2 rounded-full border border-border bg-foreground/5 px-4 py-2 text-xs uppercase tracking-[0.2em] text-emerald-700 dark:text-emerald-200">
-                <Sparkles className="h-4 w-4" />
-                Senior Software Developer
-              </div>
+/** The wavy bottom edge of a section, drawn in the colour of the next one. */
+function Wave({ className }: { className: string }) {
+  return (
+    <svg
+      viewBox="0 0 1440 70"
+      preserveAspectRatio="none"
+      aria-hidden
+      className={`-mb-px block h-9 w-full md:h-16 ${className}`}
+    >
+      <path d="M0 40C120 0 240 0 360 34S600 74 720 40S960 0 1080 34S1320 74 1440 34V71H0Z" fill="currentColor" />
+    </svg>
+  )
+}
 
-              <div className="space-y-4">
-                <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl leading-tight text-foreground">
-                  Pranay Sanghvi
-                </h1>
-                <p className="text-lg sm:text-xl text-muted-foreground max-w-xl">
-                  Co-founder building resilient, high-performance platforms for hiring, logistics, and enterprise transformation.
-                </p>
-              </div>
+export default function HomePage() {
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }} />
 
-              <div className="flex flex-wrap gap-3">
+      <main id="content">
+        <section className="overflow-hidden bg-hero">
+          <div className="wrap grid items-center gap-10 pb-10 pt-8 md:grid-cols-[1.15fr_1fr] md:gap-8 md:pb-6">
+            <div>
+              <h1 className="display text-[4rem] leading-[0.92] text-hero-title sm:text-8xl md:text-[4.4rem] lg:text-[6.4rem] xl:text-[7.25rem]">
+                Namaste! I’m Pranay.
+              </h1>
+              <p className="mt-6 max-w-[31rem] text-xl leading-relaxed md:text-[1.4rem]">
+                I make software for the jobs nobody calls fun, like payroll, customs forms and hiring. Somebody has to
+                enjoy it, and luckily I do.
+              </p>
+              <p className="mt-3 max-w-[31rem] text-lg leading-relaxed">
+                I co-founded{" "}
                 <a
-                  className="inline-flex items-center gap-2 rounded-full bg-emerald-400 px-5 py-2 text-sm font-semibold text-[#0b0b0c] transition hover:bg-emerald-300"
-                  href="mailto:sanghvipranay17@gmail.com"
-                >
-                  <Mail className="h-4 w-4" />
-                  Reach out
-                </a>
-                <div className="inline-flex items-center gap-2 rounded-full border border-border px-5 py-2 text-sm text-foreground/80">
-                  <MapPin className="h-4 w-4 text-emerald-700 dark:text-emerald-200" />
-                  Indore, India
-                </div>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-3">
-                <a
-                  className="inline-flex items-center gap-2 rounded-full border border-border bg-foreground/5 px-4 py-2 text-xs uppercase tracking-[0.2em] text-muted-foreground hover:text-emerald-700 dark:hover:text-emerald-200 transition-colors"
-                  href="#projects"
-                >
-                  Featured Work
-                </a>
-                <a
-                  className="inline-flex items-center gap-2 rounded-full border border-border bg-foreground/5 px-4 py-2 text-xs uppercase tracking-[0.2em] text-muted-foreground hover:text-emerald-700 dark:hover:text-emerald-200 transition-colors"
-                  href="#journey"
-                >
-                  Career Journey
-                </a>
-                <a
-                  className="inline-flex items-center gap-2 rounded-full border border-border bg-foreground/5 px-4 py-2 text-xs uppercase tracking-[0.2em] text-muted-foreground hover:text-emerald-700 dark:hover:text-emerald-200 transition-colors"
-                  href="#education"
-                >
-                  Education
-                </a>
-                <a
-                  className="inline-flex items-center gap-2 rounded-full border border-border bg-foreground/5 px-4 py-2 text-xs uppercase tracking-[0.2em] text-muted-foreground hover:text-emerald-700 dark:hover:text-emerald-200 transition-colors"
-                  href="#contact"
-                >
-                  Contact
-                </a>
-              </div>
-
-              <div className="flex items-center gap-3 text-muted-foreground">
-                <a
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-foreground/5 hover:bg-foreground/10 hover:text-emerald-700 dark:hover:text-emerald-200 transition-colors"
-                  href="mailto:sanghvipranay17@gmail.com"
-                  aria-label="Email"
-                >
-                  <Mail className="h-4 w-4" />
-                </a>
-                <a
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-foreground/5 hover:bg-foreground/10 hover:text-emerald-700 dark:hover:text-emerald-200 transition-colors"
-                  href="tel:+919127396670"
-                  aria-label="Phone"
-                >
-                  <Phone className="h-4 w-4" />
-                </a>
-                <a
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-foreground/5 hover:bg-foreground/10 hover:text-emerald-700 dark:hover:text-emerald-200 transition-colors"
-                  href="https://www.linkedin.com/in/pranaysanghvi"
+                  href={links.cozytech}
                   target="_blank"
                   rel="noreferrer"
-                  aria-label="LinkedIn"
+                  className="font-bold underline decoration-2 underline-offset-4"
                 >
-                  <Linkedin className="h-4 w-4" />
+                  Cozytech
                 </a>
-                <a
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-foreground/5 hover:bg-foreground/10 hover:text-emerald-700 dark:hover:text-emerald-200 transition-colors"
-                  href="https://github.com/psanghvi17"
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label="GitHub"
-                >
-                  <Github className="h-4 w-4" />
+                , a software studio in Indore. Before that, IBM and Kyndryl.
+              </p>
+              <div className="mt-7 flex flex-wrap gap-3">
+                <a href={`mailto:${links.email}`} className="btn-primary">
+                  <Mail className="h-5 w-5" aria-hidden />
+                  Say hello
                 </a>
-              </div>
-
-              <div className="grid gap-4 sm:grid-cols-2">
-                {[
-                  { label: "Years of Experience", value: "9+", icon: Calendar },
-                  { label: "Team Leadership", value: "6 Engineers", icon: Users },
-                  { label: "Products Delivered", value: "10+", icon: Cpu },
-                  { label: "Active Users", value: "550+", icon: Zap },
-                ].map((stat) => (
-                  <Card key={stat.label} className={cardSoft}>
-                    <CardContent className="p-4">
-                      <div className="flex items-center justify-between">
-                        <div>
-                          <div className="text-2xl font-semibold text-foreground">{stat.value}</div>
-                          <div className="text-xs uppercase tracking-[0.2em] text-muted-foreground">{stat.label}</div>
-                        </div>
-                        <stat.icon className="h-6 w-6 text-emerald-700 dark:text-emerald-200" />
-                      </div>
-                    </CardContent>
-                  </Card>
-                ))}
+                <Link href="/resume/" className="btn-quiet">
+                  See my resume
+                </Link>
               </div>
             </div>
 
-            <Card className={cardBase}>
-              <CardContent className="p-6 space-y-4">
-                <p className="text-muted-foreground text-sm leading-relaxed">
-                  I lead product architecture from zero-to-one and scale existing platforms with a focus on performance,
-                  reliability, and delightful UX. Known for blending engineering rigor with founder-level ownership.
-                </p>
-                <p className="text-xs text-muted-foreground0 leading-relaxed">
-                  Alongside Cozytech, I teach Digital Electronics to M.Tech students at IIPS DAVV (Aug–Dec 2026) —
-                  bringing industry practice into the classroom so students leave industry-ready.{" "}
-                  <a
-                    href="/teach/"
-                    className="text-emerald-700/80 underline-offset-2 hover:underline dark:text-emerald-200/70"
-                  >
-                    Student feedback
-                  </a>
-                </p>
-                <div className="rounded-2xl border border-border bg-muted/80 p-4">
-                  <div className="text-xs uppercase tracking-[0.2em] text-foreground0">Focus Areas</div>
-                  <div className="mt-3 flex flex-wrap gap-2">
-                    {["Architecture", "Cloud", "Product Strategy", "Hiring Systems", "Integrations"].map((tag) => (
-                      <Badge key={tag} className={badgeBase}>
-                        {tag}
-                      </Badge>
-                    ))}
+            <div className="relative mx-auto w-full max-w-[440px]">
+              <img
+                src="/pranay-960.webp"
+                srcSet="/pranay-480.webp 480w, /pranay-960.webp 960w"
+                sizes="(min-width: 768px) 440px, 90vw"
+                width={960}
+                height={960}
+                alt="Pranay Sanghvi smiling with his arms crossed, wearing glasses and a black T-shirt"
+                fetchPriority="high"
+                className="aspect-square w-full rounded-full bg-[#FF5C8D]"
+              />
+              <HighFive className="absolute bottom-[5%] right-0 -rotate-3" />
+            </div>
+          </div>
+          <Wave className="text-sky" />
+        </section>
+
+        <section id="career" className="bg-sky">
+          <div className="wrap pt-12 md:pt-14">
+            <h2 className="display text-center text-5xl md:text-7xl">The road so far</h2>
+            <p className="mx-auto mb-6 mt-4 max-w-[34rem] text-center text-xl">
+              Hop in. It’s a short ride and I’m driving.
+            </p>
+            <Journey />
+          </div>
+        </section>
+
+        <section id="work">
+          <div className="wrap py-16 md:py-24">
+            <h2 className="display text-5xl md:text-7xl">Built with my team</h2>
+            <p className="mt-4 max-w-[36rem] text-xl text-muted">
+              I lead the architecture at Cozytech, plus a team of six very patient engineers. Here are five of the
+              ten-plus products we’ve shipped, each with a little demo you can play with.
+            </p>
+
+            <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-6">
+              {work.map(({ title, name, body, tags, demo, Art, color, size }) => (
+                <article key={name} className={`group flex flex-col rounded-[2rem] p-7 ${color} ${size}`}>
+                  <div className="flex items-center gap-4 md:block">
+                    <Art className="h-20 w-24 shrink-0 transition-transform duration-300 group-hover:-rotate-3 group-hover:scale-105 motion-reduce:transform-none md:h-40 md:w-auto md:max-w-full" />
+                    <h3 className="display text-[1.75rem] md:mt-6 md:text-4xl">{title}</h3>
                   </div>
-                </div>
-              </CardContent>
-            </Card>
-          </section>
-
-          <section
-            id="journey"
-            className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr] animate-fade-in"
-            style={{ animationDelay: "120ms" }}
-          >
-            <Card className={cardBase}>
-              <CardContent className="p-6 space-y-4">
-                <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-200">
-                  <GitBranch className="h-5 w-5" />
-                  <span className="text-sm uppercase tracking-[0.2em]">Career Journey</span>
-                </div>
-                <div className="space-y-4">
-                  {experience.map((exp) => (
-                    <div key={exp.company} className="border-l border-border pl-4">
-                      <div className="flex items-center justify-between">
-                        <div>
-                          <div className="text-lg font-semibold text-foreground">{exp.role}</div>
-                          <div className="text-sm text-emerald-700 dark:text-emerald-200">{exp.company}</div>
-                        </div>
-                        <span className="text-xs uppercase text-muted-foreground">{exp.type}</span>
-                      </div>
-                      <div className="text-xs text-muted-foreground mt-1">
-                        {exp.period} · {exp.location}
-                      </div>
-                      <div className="mt-3 flex flex-wrap gap-2">
-                        {exp.highlights.map((highlight) => (
-                          <Badge key={highlight} className={badgeBase}>
-                            {highlight}
-                          </Badge>
-                        ))}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
-
-            <Card className={cardBase}>
-              <CardContent className="p-6 space-y-5">
-                <div className="flex items-center gap-2 text-amber-700 dark:text-amber-200">
-                  <Cpu className="h-5 w-5" />
-                  <span className="text-sm uppercase tracking-[0.2em]">Toolbox</span>
-                </div>
-                <p className="text-sm text-muted-foreground">
-                  Comfortably moving from backend systems to product strategy with a strong bias for clarity and clean
-                  interfaces.
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  {skills.map((skill) => (
-                    <Badge key={skill} className={badgeBase}>
-                      {skill}
-                    </Badge>
-                  ))}
-                </div>
-                <div className="grid gap-3 sm:grid-cols-2">
-                  {[
-                    "System design reviews",
-                    "Scalable API development",
-                    "Cloud-native deployments",
-                    "Workflow automation",
-                  ].map((item) => (
-                    <div key={item} className="rounded-xl border border-border bg-muted/80 px-4 py-3 text-sm text-foreground/80">
-                      {item}
-                    </div>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
-          </section>
-
-          <section id="projects" className="space-y-6 animate-fade-in" style={{ animationDelay: "240ms" }}>
-            <div className="flex items-center justify-between">
-              <div>
-                <div className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Selected Work</div>
-                <h2 className="font-display text-3xl sm:text-4xl text-foreground">Platforms that power real operations</h2>
-              </div>
-              <Server className="h-7 w-7 text-emerald-700 dark:text-emerald-200" />
-            </div>
-            <div className="grid gap-5 lg:grid-cols-2">
-              {projects.map((project) => (
-                <Card key={project.name} className={cardBase}>
-                  <CardContent className="p-6 space-y-4">
-                    <div className="flex items-start justify-between">
-                      <div>
-                        <div className="text-xl font-semibold text-foreground">{project.name}</div>
-                        <div className="text-sm text-emerald-700 dark:text-emerald-200">{project.type}</div>
-                        {project.users && <div className="text-xs text-amber-700 dark:text-amber-200 mt-1">{project.users}</div>}
-                      </div>
-                      <span className="rounded-full border border-emerald-300/40 px-3 py-1 text-xs text-emerald-700 dark:text-emerald-200">
-                        {project.status}
-                      </span>
-                    </div>
-                    <p className="text-sm text-muted-foreground">{project.description}</p>
-                    <div className="grid gap-3 sm:grid-cols-2">
-                      <div>
-                        <div className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Tech</div>
-                        <div className="mt-2 flex flex-wrap gap-2">
-                          {project.tech.map((tech) => (
-                            <Badge key={tech} className={badgeBase}>
-                              {tech}
-                            </Badge>
-                          ))}
-                        </div>
-                      </div>
-                      <div>
-                        <div className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Highlights</div>
-                        <ul className="mt-2 space-y-1 text-xs text-muted-foreground">
-                          {project.features.map((feature) => (
-                            <li key={feature} className="flex items-center gap-2">
-                              <span className="h-1.5 w-1.5 rounded-full bg-emerald-300" />
-                              {feature}
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
+                  <p className="mt-3 max-w-[30rem] text-lg leading-relaxed">
+                    <strong>{name}</strong> {body}
+                  </p>
+                  <p className="pt-4">{tags.join(", ")}</p>
+                  <p className="mt-auto pt-4 font-bold">
+                    <a
+                      href={`${links.cozytech}#${demo}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 underline decoration-2 underline-offset-4"
+                    >
+                      Try the demo<span className="sr-only"> of {name}</span>
+                      <ArrowUpRight className="h-5 w-5" aria-hidden />
+                    </a>
+                  </p>
+                </article>
               ))}
             </div>
-          </section>
+          </div>
+        </section>
 
-          <section
-            id="education"
-            className="grid gap-6 lg:grid-cols-2 animate-fade-in"
-            style={{ animationDelay: "360ms" }}
-          >
-            <Card className={cardBase}>
-              <CardContent className="p-6 space-y-4">
-                <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-200">
-                  <Database className="h-5 w-5" />
-                  <span className="text-sm uppercase tracking-[0.2em]">Education</span>
-                </div>
-                <div className="space-y-4">
-                  <div className="rounded-2xl border border-border bg-muted/80 p-5">
-                    <div className="text-lg font-semibold text-foreground">M.Tech Computer Science</div>
-                    <div className="text-sm text-emerald-700 dark:text-emerald-200">Indian Institute of Technology, Guwahati</div>
-                    <div className="text-xs text-muted-foreground mt-1">2016 - 2018</div>
-                    <div className="mt-4 flex flex-wrap gap-2">
-                      {["AI", "Information Retrieval", "Algorithms"].map((tag) => (
-                        <Badge key={tag} className={badgeBase}>
-                          {tag}
-                        </Badge>
-                      ))}
-                    </div>
-                  </div>
-                  <div className="rounded-2xl border border-border bg-muted/80 p-5">
-                    <div className="text-lg font-semibold text-foreground">Bachelor of Engineering in Information Technology</div>
-                    <div className="text-sm text-emerald-700 dark:text-emerald-200">IET-DAVV</div>
-                    <div className="text-xs text-muted-foreground mt-1">2011 - 2015</div>
-                    <div className="mt-4 flex flex-wrap gap-2">
-                      {["Algorithms", "DBMS", "Operating Systems"].map((tag) => (
-                        <Badge key={tag} className={badgeBase}>
-                          {tag}
-                        </Badge>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-
-            <Card className={cardBase}>
-              <CardContent className="p-6 space-y-4">
-                <div className="flex items-center gap-2 text-amber-700 dark:text-amber-200">
-                  <Award className="h-5 w-5" />
-                  <span className="text-sm uppercase tracking-[0.2em]">Recognition</span>
-                </div>
-                <div className="space-y-3">
-                  {[
-                    {
-                      title: "Patent Holder",
-                      detail: "Application Driven Configuration of Service Management Tools",
-                    },
-                    { title: "GATE CSE 2016", detail: "99.71 percentile" },
-                    { title: "Certified", detail: "Applied Data Science with Python - Level 2" },
-                  ].map((item) => (
-                    <div key={item.title} className="rounded-2xl border border-border bg-muted/80 p-4">
-                      {item.title === "Patent Holder" ? (
-                        <a
-                          className="text-sm font-semibold text-foreground hover:text-emerald-700 dark:hover:text-emerald-200 transition-colors"
-                          href="https://www.credly.com/badges/2a3071e0-f3d2-4470-90cc-98eba8a3dcf8/linked_in_profile"
-                          target="_blank"
-                          rel="noreferrer"
-                        >
-                          {item.title}
-                        </a>
-                      ) : (
-                        <div className="text-sm font-semibold text-foreground">{item.title}</div>
-                      )}
-                      <div className="text-xs text-muted-foreground mt-1">{item.detail}</div>
-                    </div>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
-          </section>
-
-          <section
-            id="contact"
-            className="rounded-3xl border border-border bg-gradient-to-r from-emerald-400/15 via-foreground/5 to-amber-300/15 p-6 sm:p-8 animate-fade-in"
-            style={{ animationDelay: "480ms" }}
-          >
-            <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+        <section id="more" className="bg-surface">
+          <div className="wrap py-16 md:py-20">
+            <h2 className="display text-5xl md:text-6xl">Also true</h2>
+            <div className="mt-9 grid gap-x-12 gap-y-9 md:grid-cols-3">
               <div>
-                <div className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Let’s build</div>
-                <h3 className="font-display text-2xl sm:text-3xl text-foreground">
-                  Ready to design your next product milestone
-                </h3>
+                <h3 className="display text-3xl">I’m on a patent</h3>
+                <p className="mt-2 text-lg leading-relaxed">
+                  Six of us at IBM worked out how an app can set up its own backups and monitoring.{" "}
+                  <External href={links.patent}>{patent.number}</External>, granted in 2021.
+                </p>
               </div>
-              <a
-                className="inline-flex items-center gap-2 rounded-full bg-amber-200 px-6 py-3 text-sm font-semibold text-[#0b0b0c] transition hover:bg-amber-100"
-                href="mailto:sanghvipranay17@gmail.com"
-              >
-                Start a conversation
+              <div>
+                <h3 className="display text-3xl">I like my tools</h3>
+                <p className="mt-2 text-lg leading-relaxed">
+                  Node.js, Python, PostgreSQL, MongoDB and Docker, mostly. I also have a certificate in Applied Data
+                  Science with Python.
+                </p>
+              </div>
+              <div>
+                <h3 className="display text-3xl">I teach a little</h3>
+                <p className="mt-2 text-lg leading-relaxed">
+                  Digital Electronics for M.Tech students at IIPS DAVV, August to December 2026.{" "}
+                  <Link href="/teach/" className="link">
+                    Student feedback
+                  </Link>
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="contact" className="bg-hero">
+          <div className="wrap py-16 text-center md:py-24">
+            <h2 className="display text-6xl text-hero-title md:text-8xl">Come say hi!</h2>
+            <p className="mx-auto mt-4 max-w-[32rem] text-xl">
+              Got an idea, a knotty problem or a good joke? All three are welcome.
+            </p>
+            <a
+              href={`mailto:${links.email}`}
+              className="display mx-auto mt-8 block w-fit max-w-full text-[clamp(1.45rem,6.4vw,3.5rem)] underline decoration-[3px] underline-offset-[0.16em]"
+            >
+              {links.email}
+            </a>
+            <div className="mt-9 flex flex-wrap items-center justify-center gap-x-7 gap-y-4 text-lg font-bold">
+              <CopyEmail email={links.email} />
+              {[
+                { href: links.linkedin, label: "LinkedIn" },
+                { href: links.github, label: "GitHub" },
+              ].map((item) => (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 underline-offset-4 hover:underline"
+                >
+                  {item.label}
+                  <ArrowUpRight className="h-5 w-5" aria-hidden />
+                </a>
+              ))}
+              <a href={`tel:${links.phone}`} className="underline-offset-4 hover:underline">
+                {links.phoneLabel}
               </a>
             </div>
-          </section>
+          </div>
+        </section>
+      </main>
+
+      <footer className="bg-hero">
+        <div className="wrap flex flex-wrap justify-between gap-x-6 gap-y-2 pb-7">
+          <span>Pranay Sanghvi, Indore, India</span>
+          <a href="#content" className="underline-offset-4 hover:underline">
+            Back to top
+          </a>
         </div>
-      </div>
-    </div>
+      </footer>
+    </>
   )
 }

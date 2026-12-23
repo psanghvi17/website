@@ -1,13 +1,9 @@
 "use client"
 
 import { FormEvent, useState } from "react"
-import { Badge } from "@/components/ui/badge"
 import { Loader2, Send } from "lucide-react"
 
 const topics = ["Pace", "Clarity", "Examples", "Assignments", "Other"] as const
-
-const badgeBase = "bg-foreground/10 text-foreground/80 border-border cursor-pointer hover:bg-foreground/15 transition-colors"
-const badgeActive = "bg-emerald-400/20 text-emerald-800 dark:text-emerald-100 border-emerald-300/40 cursor-pointer"
 
 export default function TeachFeedbackForm() {
   const [topic, setTopic] = useState<(typeof topics)[number] | null>(null)
@@ -86,16 +82,12 @@ export default function TeachFeedbackForm() {
 
   if (status === "success") {
     return (
-      <div className="rounded-2xl border border-emerald-300/30 bg-emerald-400/10 p-6 space-y-3">
-        <p className="text-emerald-800 dark:text-emerald-100 font-medium">Message received — thank you.</p>
-        <p className="text-sm text-muted-foreground">
-          Your note was sent anonymously. I read these carefully and use them to improve the class.
+      <div role="status" className="rounded-lg border border-accent/40 bg-accent/5 p-6">
+        <p className="text-lg font-semibold">Message received. Thank you.</p>
+        <p className="mt-1 text-muted">
+          It was sent anonymously. I read these carefully and use them to improve the class.
         </p>
-        <button
-          type="button"
-          onClick={() => setStatus("idle")}
-          className="text-sm text-emerald-700 dark:text-emerald-200 underline-offset-4 hover:underline"
-        >
+        <button type="button" onClick={() => setStatus("idle")} className="link mt-4">
           Send another note
         </button>
       </div>
@@ -103,24 +95,30 @@ export default function TeachFeedbackForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="space-y-6" noValidate>
-      <div className="space-y-3">
-        <label className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Optional topic</label>
-        <div className="flex flex-wrap gap-2">
+    <form onSubmit={onSubmit} className="space-y-7" noValidate>
+      <fieldset>
+        <legend className="font-semibold">
+          Topic <span className="font-normal text-muted">(optional)</span>
+        </legend>
+        <div className="mt-3 flex flex-wrap gap-2">
           {topics.map((item) => (
-            <Badge
+            <button
               key={item}
-              className={topic === item ? badgeActive : badgeBase}
+              type="button"
+              aria-pressed={topic === item}
               onClick={() => setTopic((current) => (current === item ? null : item))}
+              className={`min-h-10 rounded-md border px-4 text-[15px] font-medium transition-colors ${
+                topic === item ? "border-accent bg-accent text-on-accent" : "bg-surface hover:border-ink/40"
+              }`}
             >
               {item}
-            </Badge>
+            </button>
           ))}
         </div>
-      </div>
+      </fieldset>
 
-      <div className="space-y-2">
-        <label htmlFor="feedback" className="text-xs uppercase tracking-[0.2em] text-muted-foreground">
+      <div>
+        <label htmlFor="feedback" className="font-semibold">
           Your message
         </label>
         <textarea
@@ -130,17 +128,19 @@ export default function TeachFeedbackForm() {
           onChange={(event) => setMessage(event.target.value)}
           rows={7}
           maxLength={2000}
-          placeholder="What’s unclear, too fast, missing examples, or hard to follow? Be as specific as you like — no name needed."
-          className="w-full resize-y rounded-2xl border border-border bg-muted/90 px-4 py-3 text-sm text-foreground placeholder:text-foreground0 outline-none ring-emerald-300/0 transition focus:border-emerald-300/40 focus:ring-2 focus:ring-emerald-300/20"
+          aria-describedby="feedback-help"
+          aria-invalid={status === "error"}
+          placeholder="What’s unclear, too fast, missing examples, or hard to follow?"
+          className="mt-3 block w-full resize-y rounded-lg border border-ink/30 bg-surface px-4 py-3 placeholder:text-muted"
           required
         />
-        <div className="flex justify-between text-xs text-foreground0">
-          <span>Anonymous · no login · no email collected</span>
-          <span>{message.length}/2000</span>
+        <div id="feedback-help" className="mt-2 flex justify-between gap-4 text-sm text-muted">
+          <span>At least 20 characters</span>
+          <span className="tabular-nums">{message.length}/2000</span>
         </div>
       </div>
 
-      {/* Honeypot — bots fill this; humans never see it */}
+      {/* Honeypot: bots fill this; humans never see it */}
       <input
         type="text"
         name="botcheck"
@@ -150,14 +150,18 @@ export default function TeachFeedbackForm() {
         className="absolute -left-[9999px] h-0 w-0 opacity-0"
       />
 
-      {error && <p className="text-sm text-rose-300">{error}</p>}
+      <div role="alert">{error && <p className="font-medium text-accent">{error}</p>}</div>
 
       <button
         type="submit"
         disabled={status === "loading" || !accessKey}
-        className="inline-flex items-center gap-2 rounded-full bg-emerald-400 px-5 py-2.5 text-sm font-semibold text-[#0b0b0c] transition hover:bg-emerald-300 disabled:cursor-not-allowed disabled:opacity-50"
+        className="btn-primary disabled:cursor-not-allowed disabled:opacity-50"
       >
-        {status === "loading" ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
+        {status === "loading" ? (
+          <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
+        ) : (
+          <Send className="h-4 w-4" aria-hidden />
+        )}
         {status === "loading" ? "Sending…" : "Send anonymously"}
       </button>
     </form>
