@@ -1,6 +1,8 @@
 import type { Metadata } from "next"
-import { ArrowUpRight, FolderOpen } from "lucide-react"
+import Link from "next/link"
+import { ArrowRight, ArrowUpRight, FileUp, FolderOpen } from "lucide-react"
 import TeachFeedbackForm from "@/components/teach-feedback-form"
+import { assignmentsUrl } from "@/lib/profile"
 
 const COURSE_MATERIALS_URL = "https://drive.google.com/drive/folders/1kK0EpMYsvIt4DCqGm0Fcfd9jBqXmsPfo?usp=sharing"
 
@@ -46,6 +48,20 @@ export default function TeachFeedbackPage() {
         </span>
         <ArrowUpRight className="h-5 w-5 shrink-0 text-muted" aria-hidden />
       </a>
+
+      {assignmentsUrl && (
+        <Link
+          href="/teach/submit/"
+          className="mt-4 flex items-center gap-4 rounded-lg border bg-surface px-5 py-4 transition-colors hover:border-ink/40"
+        >
+          <FileUp className="h-5 w-5 shrink-0 text-accent" aria-hidden />
+          <span className="flex-1">
+            <span className="block font-semibold">Submit an assignment</span>
+            <span className="block text-[15px] text-muted">Upload it as a PDF, with your name</span>
+          </span>
+          <ArrowRight className="h-5 w-5 shrink-0 text-muted" aria-hidden />
+        </Link>
+      )}
     </main>
   )
 }

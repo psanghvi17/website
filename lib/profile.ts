@@ -118,6 +118,13 @@ export const teaching = {
   },
 }
 
+/**
+ * The web app URL of google-apps-script/assignments.gs, ending in /exec. Setup steps are in that file.
+ * While this is empty, /teach/submit/ says submissions aren't open and nothing links to it.
+ */
+export const assignmentsUrl: string =
+  "https://script.google.com/macros/s/AKfycbxI3WDvx5Zb9AtBzs4R6hlzk4FgS6BPSJSMZ5NLKUQDH821Odg_qRiX_DPb7cGLFJdV/exec"
+
 export const patent = {
   number: "US 11,093,239 B1",
   title: "Application Driven Configuration of Service Management Tools",

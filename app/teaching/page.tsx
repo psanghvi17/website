@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import TeachingJourney from "@/components/teaching-journey"
+import { assignmentsUrl } from "@/lib/profile"
 
 const title = "Teaching journey | Pranay Sanghvi"
 const description =
@@ -23,6 +24,15 @@ export default function TeachingPage() {
           <Link href="/teach/" className="underline decoration-2 underline-offset-4">
             Tell me how it’s going
           </Link>
+          {assignmentsUrl && (
+            <>
+              {" "}
+              or{" "}
+              <Link href="/teach/submit/" className="underline decoration-2 underline-offset-4">
+                submit an assignment
+              </Link>
+            </>
+          )}
           .
         </p>
         <TeachingJourney />

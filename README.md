@@ -23,6 +23,8 @@ npm run build      # type-checks and writes the static site to out/
 | `components/high-five.tsx` | The high-five button |
 | `app/resume/page.tsx` | One-page resume, with print styles |
 | `app/teach/page.tsx` | Anonymous student feedback form, see [TEACH_FEEDBACK.md](./TEACH_FEEDBACK.md) |
+| `app/teach/submit/page.tsx` | Assignment upload page, PDFs only |
+| `google-apps-script/assignments.gs` | Saves those PDFs to Google Drive. Runs in Google Apps Script, with setup steps at the top. |
 | `app/globals.css` | Colours for light and dark mode |
 | `public/my-story`, `public/new-design` | Redirects from old page addresses |
 

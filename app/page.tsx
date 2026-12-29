@@ -211,10 +211,10 @@ export default function HomePage() {
                 </p>
               </div>
               <div>
-                <h3 className="display text-3xl">I like my tools</h3>
+                <h3 className="display text-3xl">I’m a foodie</h3>
                 <p className="mt-2 text-lg leading-relaxed">
-                  Node.js, Python, PostgreSQL, MongoDB and Docker, mostly. I also have a certificate in Applied Data
-                  Science with Python.
+                  Living in Indore helped me realise it. The city doesn’t leave you much choice. If you’re ever in town,
+                  let’s talk over food.
                 </p>
               </div>
               <div>
