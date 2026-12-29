@@ -1,5 +1,5 @@
 /**
- * Receives assignment PDFs from thepranay.com/teach/submit/ and saves them in your Google Drive.
+ * Receives assignments from thepranay.com/teach/submit/ and saves them in your Google Drive.
  * It runs in your Google account, not on the website.
  *
  * Set up once:
@@ -19,7 +19,12 @@
 const CLASS_CODE = ""
 
 const FOLDER_NAME = "Assignment submissions"
-const SUBJECTS = ["Digital Electronics", "Data Science with Python"] // same names as lib/profile.ts
+// Same names as lib/profile.ts, with the kinds of file each one takes.
+const SUBJECTS = {
+  "Digital Electronics": ["pdf"],
+  "Data Science with Python": ["pdf", "ipynb"],
+}
+const TYPES = { pdf: "application/pdf", ipynb: "application/x-ipynb+json" }
 const TIME_ZONE = "Asia/Kolkata"
 const MAX_BYTES = 10 * 1024 * 1024
 const MAX_PER_DAY = 50 // across all students, so your Drive can't fill up quickly
@@ -38,7 +43,7 @@ function unblockEveryone() {
 }
 
 function doGet() {
-  return reply({ ok: true, version: 3, open: Boolean(CLASS_CODE.trim()) })
+  return reply({ ok: true, version: 4, open: Boolean(CLASS_CODE.trim()) })
 }
 
 function doPost(event) {
@@ -61,14 +66,16 @@ function save(data) {
   const roll = clean(data.roll, 40).toUpperCase()
   const number = Number(data.assignment)
   if (!name || !roll) return refuse("Please fill in your name and roll number.")
-  if (SUBJECTS.indexOf(data.subject) === -1) return refuse("Please choose your subject.")
+  if (!Object.prototype.hasOwnProperty.call(SUBJECTS, data.subject)) return refuse("Please choose your subject.")
   if (!Number.isInteger(number) || number < 1 || number > 30) return refuse("Please choose the assignment number.")
 
   const encoded = String(data.file || "")
-  if (encoded.length > Math.ceil(MAX_BYTES / 3) * 4) return refuse("That PDF is larger than 10 MB.")
+  if (encoded.length > Math.ceil(MAX_BYTES / 3) * 4) return refuse("That file is larger than 10 MB.")
   const bytes = Utilities.base64Decode(encoded)
-  // Every PDF starts with the characters %PDF-, whatever the file is called.
-  if ([37, 80, 68, 70, 45].some((byte, i) => bytes[i] !== byte)) return refuse("That file isn't a PDF.")
+  const type = typeOf(bytes)
+  if (SUBJECTS[data.subject].indexOf(type) === -1) {
+    return refuse(SUBJECTS[data.subject].length > 1 ? "That file isn't a PDF or a notebook." : "That file isn't a PDF.")
+  }
 
   const now = new Date()
   const lock = LockService.getScriptLock()
@@ -88,9 +95,26 @@ function save(data) {
 
   // The time keeps every version when someone submits twice.
   const time = Utilities.formatDate(now, TIME_ZONE, "yyyy-MM-dd HH.mm.ss")
-  const fileName = roll + " - " + name + " - " + time + ".pdf"
-  folder.createFile(Utilities.newBlob(bytes, "application/pdf", fileName))
+  const fileName = roll + " - " + name + " - " + time + "." + type
+  folder.createFile(Utilities.newBlob(bytes, TYPES[type], fileName))
   return { ok: true, fileName }
+}
+
+/** Looks inside the file, whatever it is called. It can't tell whether a notebook's code is safe to run. */
+function typeOf(bytes) {
+  // Every PDF starts with the characters %PDF-
+  if ([37, 80, 68, 70, 45].every((byte, i) => bytes[i] === byte)) return "pdf"
+  try {
+    const notebook = JSON.parse(
+      Utilities.newBlob(bytes)
+        .getDataAsString("UTF-8")
+        .replace(/^\uFEFF/, ""),
+    )
+    if (Number.isInteger(notebook.nbformat) && Array.isArray(notebook.cells)) return "ipynb"
+  } catch (error) {
+    // Not JSON, so not a notebook.
+  }
+  return null
 }
 
 /**

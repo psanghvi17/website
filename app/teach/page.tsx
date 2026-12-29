@@ -57,7 +57,7 @@ export default function TeachFeedbackPage() {
           <FileUp className="h-5 w-5 shrink-0 text-accent" aria-hidden />
           <span className="flex-1">
             <span className="block font-semibold">Submit an assignment</span>
-            <span className="block text-[15px] text-muted">Upload it as a PDF, with your name</span>
+            <span className="block text-[15px] text-muted">Upload your file, with your name on it</span>
           </span>
           <ArrowRight className="h-5 w-5 shrink-0 text-muted" aria-hidden />
         </Link>

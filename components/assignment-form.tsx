@@ -4,7 +4,8 @@ import { type FormEvent, useState } from "react"
 import { Loader2, Upload } from "lucide-react"
 import { assignmentsUrl, teaching } from "@/lib/profile"
 
-const subjects = Object.values(teaching).map((item) => item.course)
+const subjects = Object.values(teaching)
+const takesNotebooks = (course: string) => subjects.some((item) => item.course === course && item.notebooks)
 const MAX_BYTES = 10 * 1024 * 1024
 
 const label = "block font-semibold"
@@ -34,19 +35,31 @@ function deviceId() {
   return device
 }
 
-async function problemWith(file: File | null) {
-  if (!file || !file.size) return "Please choose your PDF."
-  if (file.size > MAX_BYTES) return "That PDF is larger than 10 MB. Please compress it and try again."
-  // Look inside the file, so a renamed Word document or photo doesn't get through.
-  if ((await file.slice(0, 5).text()) !== "%PDF-") return "That file isn’t a PDF. Please export it as a PDF first."
-  return null
+async function isNotebook(file: File) {
+  try {
+    const notebook = JSON.parse(await file.text())
+    return Number.isInteger(notebook.nbformat) && Array.isArray(notebook.cells)
+  } catch {
+    return false
+  }
 }
 
-/** Sends a PDF to google-apps-script/assignments.gs, which saves it in Google Drive. */
+async function problemWith(file: File | null, notebooks: boolean) {
+  if (!file || !file.size) return "Please choose your file."
+  if (file.size > MAX_BYTES) return "That file is larger than 10 MB. Please make it smaller and try again."
+  // Look inside the file, so a renamed Word document or photo doesn't get through.
+  if ((await file.slice(0, 5).text()) === "%PDF-") return null
+  if (!notebooks) return "That file isn’t a PDF. Please export it as a PDF first."
+  return (await isNotebook(file)) ? null : "That file isn’t a PDF or a Jupyter notebook (.ipynb)."
+}
+
+/** Sends an assignment to google-apps-script/assignments.gs, which saves it in Google Drive. */
 export default function AssignmentForm() {
   const [status, setStatus] = useState<"idle" | "sending" | "done">("idle")
   const [error, setError] = useState<string | null>(null)
   const [receipt, setReceipt] = useState("")
+  const [subject, setSubject] = useState("")
+  const notebooks = takesNotebooks(subject)
 
   const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -63,7 +76,7 @@ export default function AssignmentForm() {
 
     setStatus("sending")
     try {
-      const problem = await problemWith(file)
+      const problem = await problemWith(file, notebooks)
       if (problem) {
         setError(problem)
         setStatus("idle")
@@ -91,6 +104,7 @@ export default function AssignmentForm() {
         return
       }
       setReceipt(result.fileName)
+      setSubject("")
       setStatus("done")
     } catch {
       setError("I couldn’t confirm that it arrived. Check your connection and send it again. Sending twice is fine.")
@@ -129,12 +143,18 @@ export default function AssignmentForm() {
         </label>
         <label className={label}>
           Subject
-          <select name="subject" defaultValue="" required className={field}>
+          <select
+            name="subject"
+            value={subject}
+            onChange={(event) => setSubject(event.target.value)}
+            required
+            className={field}
+          >
             <option value="" disabled>
               Choose one
             </option>
-            {subjects.map((subject) => (
-              <option key={subject}>{subject}</option>
+            {subjects.map(({ course }) => (
+              <option key={course}>{course}</option>
             ))}
           </select>
         </label>
@@ -153,19 +173,20 @@ export default function AssignmentForm() {
 
       <div>
         <label htmlFor="file" className={label}>
-          Your PDF
+          Your file
         </label>
         <input
           id="file"
           name="file"
           type="file"
-          accept="application/pdf,.pdf"
+          // Some phones grey out .ipynb files when it is listed here, so leave it open for those.
+          accept={notebooks ? undefined : "application/pdf,.pdf"}
           required
           aria-describedby="file-help"
           className={`${field} cursor-pointer file:mr-4 file:cursor-pointer file:rounded-md file:border-0 file:bg-accent file:px-4 file:py-1.5 file:font-bold file:text-on-accent`}
         />
         <p id="file-help" className="mt-2 text-sm text-muted">
-          PDF only, up to 10 MB
+          {notebooks ? "PDF or Jupyter notebook (.ipynb), up to 10 MB" : "PDF only, up to 10 MB"}
         </p>
       </div>
 

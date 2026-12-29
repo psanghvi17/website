@@ -109,12 +109,14 @@ export const teaching = {
     months: "Aug – Dec",
     year: "2026",
     place: "M.Tech 1st semester, IIPS DAVV",
+    notebooks: false, // whether assignments can be .ipynb files as well as PDFs
   },
   dataScience: {
     course: "Data Science with Python",
     months: "Jan – May",
     year: "2027",
     place: "M.Tech 4th semester, IIPS DAVV",
+    notebooks: true,
   },
 }
 
